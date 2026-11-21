@@ -4,6 +4,11 @@
   system = {
     stateVersion = 6;
     primaryUser = settings.user.name;
+
+    defaults.NSGlobalDomain = {
+      InitialKeyRepeat = 30;
+      KeyRepeat = 2;
+    };
   };
 
   power.sleep.computer = 30;
