@@ -12,6 +12,12 @@
       };
 
       dock.autohide = true;
+
+      WindowManager = {
+        EnableStandardClickToShowDesktop = false;
+        StandardHideDesktopIcons = true;
+        StandardHideWidgets = true;
+      };
     };
   };
 
