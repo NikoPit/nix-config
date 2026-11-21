@@ -6,6 +6,8 @@
     primaryUser = settings.user.name;
   };
 
+  power.sleep.computer = 30;
+
   users = {
     knownUsers = [ settings.user.name ];
 
