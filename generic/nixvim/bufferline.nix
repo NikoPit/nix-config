@@ -19,7 +19,7 @@ in
 
     (utils.makeShortcut {
       command = "bd";
-      key = "<space>x";
+      key = "<space>w";
     })
   ];
 }
