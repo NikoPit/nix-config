@@ -5,9 +5,13 @@
     stateVersion = 6;
     primaryUser = settings.user.name;
 
-    defaults.NSGlobalDomain = {
-      InitialKeyRepeat = 15;
-      KeyRepeat = 1;
+    defaults = {
+      NSGlobalDomain = {
+        InitialKeyRepeat = 15;
+        KeyRepeat = 1;
+      };
+
+      dock.autohide = true;
     };
   };
 
