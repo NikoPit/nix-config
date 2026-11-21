@@ -6,8 +6,8 @@
     primaryUser = settings.user.name;
 
     defaults.NSGlobalDomain = {
-      InitialKeyRepeat = 30;
-      KeyRepeat = 2;
+      InitialKeyRepeat = 15;
+      KeyRepeat = 1;
     };
   };
 
