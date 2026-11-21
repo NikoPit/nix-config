@@ -1,5 +1,3 @@
 {
-  services.yabai = {
-    enable = true;
-  };
+  services.yabai.enable = true;
 }
