@@ -7,5 +7,6 @@
   imports = [
     ./ns.nix
     ./ghostty.nix
+    ./keybinds.nix
   ];
 }
