@@ -24,6 +24,7 @@
   imports = [
     ./shell.nix
     ./nix.nix
+    ./skhd.nix
     ./yabai.nix
   ];
 
