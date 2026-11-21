@@ -22,7 +22,7 @@
                   "UP" "DOWN" "LEFT" "RIGHT"
                   "HOME" "END" "PAGE_UP" "PAGE_DOWN" "INSERT" "DELETE"
                   "BACKSPACE" "TAB" "ENTER" "ESC"
-                  "SPACE" "PRINT"
+                  "SPACE" "PRINT" "EQUAL" "MINUS"
                 ];
               };
             };
