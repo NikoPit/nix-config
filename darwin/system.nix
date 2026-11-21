@@ -17,6 +17,7 @@
   imports = [
     ./shell.nix
     ./nix.nix
+    ./yabai.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
