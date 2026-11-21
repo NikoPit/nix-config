@@ -17,6 +17,8 @@ inputs.nixDarwin.lib.darwinSystem {
 
     inputs.homeManager.darwinModules.home-manager
     {
+      nixpkgs.overlays = [ (import ./concord-overlay.nix inputs) ];
+
       home-manager = {
         extraSpecialArgs = {
           inherit hostname settings;

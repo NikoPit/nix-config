@@ -17,6 +17,8 @@ inputs.nixpkgs.lib.nixosSystem {
 
     inputs.homeManager.nixosModules.home-manager
     {
+      nixpkgs.overlays = [ (import ./concord-overlay.nix inputs) ];
+
       home-manager = {
         extraSpecialArgs = {
           inherit

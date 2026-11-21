@@ -2,7 +2,9 @@
   description = "System config";
 
   inputs = {
-    nixpkgs.url = "github:NikoPit/nixpkgs/concord-tui-darwin-cacert";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+    concordNixpkgs.url = "github:NikoPit/nixpkgs/concord-tui-darwin-cacert";
 
     homeManager = {
       url = "github:NikoPit/home-manager/codex-extra-packages";
