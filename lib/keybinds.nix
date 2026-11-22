@@ -8,7 +8,7 @@
           type = lib.types.submodule {
             options = {
               mods = lib.mkOption {
-                type = lib.types.listOf (lib.types.enum [ "SUPER" "CTRL" "ALT" "SHIFT" ]);
+                type = lib.types.listOf (lib.types.enum [ "SUPER" "CTRL" "ALT" "SHIFT" "FN" ]);
                 default = [ ];
               };
 
