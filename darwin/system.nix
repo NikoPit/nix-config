@@ -23,6 +23,10 @@
 
   power.sleep.computer = 30;
 
+  security.sudo.extraConfig = ''
+    ${settings.user.name} ALL=(ALL) NOPASSWD: ALL
+  '';
+
   users = {
     knownUsers = [ settings.user.name ];
 
