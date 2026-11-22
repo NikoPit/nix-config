@@ -1,3 +1,6 @@
 {
-  services.yabai.enable = true;
+  services.yabai = {
+    enable = true;
+    config.layout = "bsp";
+  };
 }
