@@ -13,7 +13,6 @@
     mutableSettings = true;
 
     context = ./AGENTS.md;
-
     skills = ./skills;
 
     extraPackages = with pkgs; [
