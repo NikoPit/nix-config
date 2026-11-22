@@ -1,8 +1,12 @@
+{ pkgs, ... }:
+
 {
   imports = [
     ./shell.nix
     ../shared/stylix.nix
   ];
+
+  nix.package = pkgs.lixPackageSets.stable.lix;
 
   environment.motd = "";
 

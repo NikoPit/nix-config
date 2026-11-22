@@ -1,6 +1,8 @@
-{ settings, ... }:
+{ pkgs, settings, ... }:
 {
   nix = {
+    package = pkgs.lixPackageSets.stable.lix;
+
     settings = {
       warn-dirty = false;
       experimental-features = [
