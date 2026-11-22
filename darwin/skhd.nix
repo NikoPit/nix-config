@@ -13,6 +13,7 @@ let
     CTRL = "ctrl";
     ALT = "alt";
     SHIFT = "shift";
+    FN = "fn";
   };
 
   keyNames = {
@@ -23,7 +24,11 @@ let
   toSkhdBind =
     keybind:
     let
-      modifiers = map (modifier: modifierNames.${modifier}) keybind.combo.mods;
+      isFunctionKey = builtins.match "F[0-9]+" keybind.combo.key != null;
+      hasFnModifier = builtins.elem "FN" keybind.combo.mods;
+      modifiers =
+        (if isFunctionKey && !hasFnModifier then [ "fn" ] else [ ])
+        ++ map (modifier: modifierNames.${modifier}) keybind.combo.mods;
       key = keyNames.${keybind.combo.key} or (lib.toLower keybind.combo.key);
       hotkey = if modifiers == [ ] then key else "${lib.concatStringsSep " + " modifiers} - ${key}";
     in
