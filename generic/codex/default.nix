@@ -26,7 +26,7 @@
       check_for_update_on_startup = false;
 
       model_provider = "e-flowcode";
-      model_reasoning_effort = "high";
+      model_reasoning_effort = "xhigh";
 
       agents.max_concurrent_threads_per_session = 64;
 
