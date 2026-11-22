@@ -7,6 +7,7 @@
 
     defaults = {
       NSGlobalDomain = {
+        _HIHideMenuBar = true;
         InitialKeyRepeat = 34;
         KeyRepeat = 3;
       };
