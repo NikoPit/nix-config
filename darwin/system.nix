@@ -7,8 +7,8 @@
 
     defaults = {
       NSGlobalDomain = {
-        InitialKeyRepeat = 15;
-        KeyRepeat = 1;
+        InitialKeyRepeat = 34;
+        KeyRepeat = 3;
       };
 
       dock.autohide = true;
