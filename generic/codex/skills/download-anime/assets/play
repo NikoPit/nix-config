@@ -1,0 +1,39 @@
+#!/bin/sh
+set -eu
+
+anime_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
+cd "$anime_dir"
+ANIME_PLAY_DIR=$anime_dir
+export ANIME_PLAY_DIR
+
+if [ "${1-}" = "--restart" ]; then
+    rm -f -- "$anime_dir/.playback/progress.json"
+    shift
+fi
+
+set -- --no-config --idle=yes --load-scripts=no \
+    --slang=zh-Hans,zh-CN,chs,zho,chi,zh,zh-Hant,zh-TW,cht \
+    --alang=ja,jpn --sub-auto=fuzzy \
+    --script="$anime_dir/.playback/progress.lua" "$@"
+
+if command -v mpv >/dev/null 2>&1; then
+    exec mpv "$@"
+fi
+
+if command -v nix >/dev/null 2>&1 &&
+    nix --extra-experimental-features 'nix-command flakes' eval --expr 'true' >/dev/null 2>&1; then
+    exec nix --extra-experimental-features 'nix-command flakes' shell nixpkgs#mpv --command mpv "$@"
+fi
+
+if command -v nix-shell >/dev/null 2>&1; then
+    # Quote each argument for the shell used by --run, including literal apostrophes.
+    mpv_command='exec mpv'
+    for argument do
+        quoted_argument=$(printf '%s' "$argument" | sed "s/'/'\\\\''/g")
+        mpv_command="$mpv_command '$quoted_argument'"
+    done
+    exec nix-shell -p mpv --run "$mpv_command"
+fi
+
+printf '%s\n' 'mpv is missing and Nix is unavailable.' >&2
+exit 127

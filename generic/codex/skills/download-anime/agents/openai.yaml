@@ -1,0 +1,7 @@
+interface:
+  display_name: "Download anime"
+  short_description: "Download anime with Simplified Chinese subs and resume playback"
+  default_prompt: "Use $download-anime to download the anime I name with Simplified Chinese subtitles and create a player that saves my progress."
+
+policy:
+  allow_implicit_invocation: false

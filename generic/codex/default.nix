@@ -14,6 +14,8 @@
 
     context = ./AGENTS.md;
 
+    skills = ./skills;
+
     extraPackages = with pkgs; [
       python3
       nodejs
