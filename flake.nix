@@ -12,7 +12,7 @@
     };
 
     nixDarwin = {
-      url = "github:nix-darwin/nix-darwin/master";
+      url = "github:nix-darwin/nix-darwin/pull/1903/head";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
