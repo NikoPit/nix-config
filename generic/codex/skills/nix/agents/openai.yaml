@@ -1,0 +1,3 @@
+interface:
+  display_name: "Nix"
+  short_description: "Instructions for editing Nix code"
