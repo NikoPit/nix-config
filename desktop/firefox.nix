@@ -12,6 +12,9 @@
     enable = true;
     configPath = "${config.xdg.configHome}/mozilla/firefox";
 
+    # Don't pin extension buttons to the toolbar by default.
+    policies.ExtensionSettings."*".default_area = "menupanel";
+
     profiles.default = {
       isDefault = true;
       path = "iuhwjerr.default";
