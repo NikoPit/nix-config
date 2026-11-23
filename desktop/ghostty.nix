@@ -30,6 +30,14 @@ in
       window-decoration = "none";
       window-padding-x = 10;
       window-padding-y = 5;
+
+      quick-terminal-position = "center";
+      quick-terminal-size = "40%,40%";
+      quick-terminal-autohide = true;
+
+      keybind = [
+        "global:ctrl+backquote=toggle_quick_terminal"
+      ];
     };
   };
 }
