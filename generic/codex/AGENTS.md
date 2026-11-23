@@ -9,6 +9,11 @@ Follow these when your creating a new project:
 
 - Create a flake.nix that provides the following if needed: A development shell, a package, and a `nix run` target. Do not create `nix run` / packages for projects that do not need them, such as a mod.
 
+# Commit messages
+
+- Before writing a commit message, inspect recent commits and follow the repository's existing commit message style.
+- If the repository has no commits, use `area: short imperative description`. Add nested scopes when useful, as in `agent: skills: add rust checks`. Use lowercase wording except for names that keep their original capitalization, and omit a trailing period.
+
 # Writing style
 
 Avoid the patterns below:
