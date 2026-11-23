@@ -22,7 +22,10 @@
     };
   };
 
-  power.sleep.computer = 30;
+  power.sleep = {
+    computer = 30;
+    display = 10;
+  };
 
   security.sudo.extraConfig = ''
     ${settings.user.name} ALL=(ALL) NOPASSWD: ALL
