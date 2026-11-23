@@ -15,7 +15,10 @@ in
 {
   services.yabai = {
     enable = true;
-    config.layout = "bsp";
+    config = {
+      layout = "bsp";
+      focus_follows_mouse = "autofocus";
+    };
   };
 
   home-manager.users.${settings.user.name}.keybinds = [
