@@ -29,6 +29,10 @@
       };
 
       userChrome = ''
+        * {
+          font-family: "${config.stylix.fonts.sansSerif.name}" !important;
+        }
+
         #tabbrowser-tabs .tab-close-button {
           display: none !important;
         }
