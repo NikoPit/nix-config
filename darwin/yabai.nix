@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  settings,
   ...
 }:
 
@@ -21,7 +20,7 @@ in
     };
   };
 
-  home-manager.users.${settings.user.name}.keybinds = [
+  home-manager.users.${config.personal.user.name}.keybinds = [
     (bind [ "ALT" ] "C" "${yabai} -m window --close")
     (bind [ "ALT" ] "V" "${yabai} -m window --toggle float")
     (bind [ "ALT" ] "EQUAL" "${yabai} -m window --resize right:100:0")

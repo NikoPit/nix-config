@@ -1,12 +1,10 @@
 inputs:
 let
-  settings = import ../settings;
-
   mkHome = import ./mkHome.nix inputs;
 in
 hostname:
 inputs.nixDarwin.lib.darwinSystem {
-  specialArgs = { inherit hostname settings; };
+  specialArgs = { inherit hostname; };
 
   modules = [
     ../hosts/darwin/${hostname}/system.nix
@@ -17,12 +15,12 @@ inputs.nixDarwin.lib.darwinSystem {
     ../shared
 
     inputs.homeManager.darwinModules.home-manager
-    {
+    ({ config, ... }: {
       nixpkgs.overlays = [ (import ./concord-overlay.nix inputs) ];
 
       home-manager = {
         extraSpecialArgs = {
-          inherit hostname settings;
+          inherit hostname;
 
           firefoxAddons = inputs.firefoxAddons;
         };
@@ -37,9 +35,9 @@ inputs.nixDarwin.lib.darwinSystem {
         backupFileExtension = "bak";
         overwriteBackup = true;
 
-        users.${settings.user.name} = mkHome {
-          username = settings.user.name;
-          homeDirectory = "/Users/${settings.user.name}";
+        users.${config.personal.user.name} = mkHome {
+          username = config.personal.user.name;
+          homeDirectory = "/Users/${config.personal.user.name}";
 
           extraImports = [
             ../darwin/home.nix
@@ -50,7 +48,7 @@ inputs.nixDarwin.lib.darwinSystem {
           ];
         };
       };
-    }
+    })
 
     inputs.stylix.darwinModules.stylix
     {

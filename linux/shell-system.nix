@@ -1,7 +1,7 @@
-{ config, settings, ... }:
+{ config, ... }:
 
 {
-  users.users.${settings.user.name}.shell = config.programs.fish.package;
+  users.users.${config.personal.user.name}.shell = config.programs.fish.package;
 
   programs = {
     fish.enable = true;

@@ -1,4 +1,4 @@
-{ pkgs, settings, ... }:
+{ pkgs, ... }:
 {
   nix = {
     package = pkgs.lixPackageSets.stable.lix;
@@ -18,7 +18,7 @@
 
     gc = {
       automatic = true;
-      dates = settings.misc.nixGC.dates;
+      dates = "daily";
     };
   };
 

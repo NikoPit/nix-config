@@ -1,9 +1,9 @@
-{ settings, ... }:
+{ config, ... }:
 
 {
   system = {
     stateVersion = 6;
-    primaryUser = settings.user.name;
+    primaryUser = config.personal.user.name;
 
     defaults = {
       NSGlobalDomain = {
@@ -28,14 +28,14 @@
   };
 
   security.sudo.extraConfig = ''
-    ${settings.user.name} ALL=(ALL) NOPASSWD: ALL
+    ${config.personal.user.name} ALL=(ALL) NOPASSWD: ALL
   '';
 
   users = {
-    knownUsers = [ settings.user.name ];
+    knownUsers = [ config.personal.user.name ];
 
-    users.${settings.user.name} = {
-      home = "/Users/${settings.user.name}";
+    users.${config.personal.user.name} = {
+      home = "/Users/${config.personal.user.name}";
     };
   };
 

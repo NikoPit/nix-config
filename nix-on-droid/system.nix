@@ -3,6 +3,7 @@
 {
   imports = [
     ./shell.nix
+    ../shared/identity.nix
     ../shared/stylix.nix
   ];
 

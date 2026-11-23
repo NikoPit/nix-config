@@ -1,7 +1,5 @@
 inputs: deviceName:
 let
-  settings = import ../settings;
-
   mkHome = import ./mkHome.nix inputs;
 
   system = "aarch64-linux";
@@ -15,7 +13,7 @@ let
 in
 inputs.nixOnDroid.lib.nixOnDroidConfiguration {
   inherit pkgs;
-  extraSpecialArgs = { inherit deviceName settings; };
+  extraSpecialArgs = { inherit deviceName; };
   home-manager-path = inputs.homeManager.outPath;
 
   modules = [
@@ -28,9 +26,9 @@ inputs.nixOnDroid.lib.nixOnDroidConfiguration {
     ../nix-on-droid/system.nix
     ../hosts/nix-on-droid/${deviceName}/system.nix
 
-    {
+    ({ config, ... }: {
       system.stateVersion = "24.05";
-      user.userName = settings.user.name;
+      user.userName = config.personal.user.name;
 
       home-manager = {
         useGlobalPkgs = true;
@@ -39,7 +37,7 @@ inputs.nixOnDroid.lib.nixOnDroidConfiguration {
           { stylix.overlays.enable = false; }
         ];
 
-        extraSpecialArgs = { inherit deviceName settings; };
+        extraSpecialArgs = { inherit deviceName; };
 
         config = mkHome {
           # Let nix-on-droid set the username and homeDirectory
@@ -52,6 +50,6 @@ inputs.nixOnDroid.lib.nixOnDroidConfiguration {
           ];
         };
       };
-    }
+    })
   ];
 }

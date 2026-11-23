@@ -1,10 +1,10 @@
-{ settings, ... }:
+{ config, ... }:
 
 {
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.${settings.user.name} = {
+  users.users.${config.personal.user.name} = {
     isNormalUser = true;
-    description = settings.user.name;
+    description = config.personal.user.name;
     extraGroups = [
       "networkmanager"
       "wheel"

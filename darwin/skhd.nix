@@ -1,12 +1,11 @@
 {
   config,
   lib,
-  settings,
   ...
 }:
 
 let
-  keybinds = config.home-manager.users.${settings.user.name}.keybinds;
+  keybinds = config.home-manager.users.${config.personal.user.name}.keybinds;
 
   modifierNames = {
     SUPER = "cmd";

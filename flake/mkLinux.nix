@@ -1,12 +1,10 @@
 inputs:
 let
-  settings = import ../settings;
-
   mkHome = import ./mkHome.nix inputs;
 in
 hostname:
 inputs.nixpkgs.lib.nixosSystem {
-  specialArgs = { inherit hostname settings; };
+  specialArgs = { inherit hostname; };
 
   modules = [
     ../hosts/linux/${hostname}/system.nix
@@ -17,15 +15,12 @@ inputs.nixpkgs.lib.nixosSystem {
     ../shared
 
     inputs.homeManager.nixosModules.home-manager
-    {
+    ({ config, ... }: {
       nixpkgs.overlays = [ (import ./concord-overlay.nix inputs) ];
 
       home-manager = {
         extraSpecialArgs = {
-          inherit
-            hostname
-            settings
-            ;
+          inherit hostname;
 
           firefoxAddons = inputs.firefoxAddons;
         };
@@ -40,9 +35,9 @@ inputs.nixpkgs.lib.nixosSystem {
         backupFileExtension = "bak";
         overwriteBackup = true;
 
-        users.${settings.user.name} = mkHome {
-          username = settings.user.name;
-          homeDirectory = "/home/${settings.user.name}";
+        users.${config.personal.user.name} = mkHome {
+          username = config.personal.user.name;
+          homeDirectory = "/home/${config.personal.user.name}";
 
           extraImports = [
             ../linux/home.nix
@@ -53,7 +48,7 @@ inputs.nixpkgs.lib.nixosSystem {
           ];
         };
       };
-    }
+    })
 
     inputs.stylix.nixosModules.stylix
     {

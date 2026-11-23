@@ -1,23 +1,22 @@
-{ settings, ... }:
 let
-  localizationSettings = settings.localization;
+  regionalFormat = "zh_CN.UTF-8";
 in
 {
-  # Set your time zone.
-  time.timeZone = localizationSettings.timeZone;
+  time.timeZone = "Asia/Shanghai";
 
-  # Select internationalisation properties.
-  i18n.defaultLocale = localizationSettings.language;
+  i18n = {
+    defaultLocale = "en_US.UTF-8";
 
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = localizationSettings.regionalFormat;
-    LC_IDENTIFICATION = localizationSettings.regionalFormat;
-    LC_MEASUREMENT = localizationSettings.regionalFormat;
-    LC_MONETARY = localizationSettings.regionalFormat;
-    LC_NAME = localizationSettings.regionalFormat;
-    LC_NUMERIC = localizationSettings.regionalFormat;
-    LC_PAPER = localizationSettings.regionalFormat;
-    LC_TELEPHONE = localizationSettings.regionalFormat;
-    LC_TIME = localizationSettings.regionalFormat;
+    extraLocaleSettings = {
+      LC_ADDRESS = regionalFormat;
+      LC_IDENTIFICATION = regionalFormat;
+      LC_MEASUREMENT = regionalFormat;
+      LC_MONETARY = regionalFormat;
+      LC_NAME = regionalFormat;
+      LC_NUMERIC = regionalFormat;
+      LC_PAPER = regionalFormat;
+      LC_TELEPHONE = regionalFormat;
+      LC_TIME = regionalFormat;
+    };
   };
 }

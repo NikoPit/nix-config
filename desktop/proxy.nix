@@ -1,12 +1,10 @@
 {
   pkgs,
-  settings,
   config,
   ...
 }:
 
 let
-  proxySettings = settings.proxy;
   yaml = pkgs.formats.yaml { };
   domesticNameserver = [
     "223.5.5.5"
@@ -29,13 +27,13 @@ let
     type = "http";
     inherit url;
     path = "./providers/${name}.yaml";
-    interval = proxySettings.subscription.updateInterval;
+    interval = 300;
     proxy = "DIRECT";
 
     health-check = {
       enable = true;
       url = "https://cp.cloudflare.com";
-      interval = proxySettings.subscription.healthCheckInterval;
+      interval = 300;
     };
   };
 
@@ -90,8 +88,8 @@ let
         type = "url-test";
         use = [ "dengta" ];
         url = "https://cp.cloudflare.com";
-        interval = proxySettings.urlTest.interval;
-        tolerance = proxySettings.urlTest.tolerance;
+        interval = 1;
+        tolerance = 30;
       }
 
       {

@@ -5,7 +5,6 @@ inputs:
   extraImports,
 }:
 let
-  settings = import ../settings;
   lib = inputs.nixpkgs.lib;
 in
 {

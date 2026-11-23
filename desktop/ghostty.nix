@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  settings,
   ...
 }:
 
@@ -24,7 +23,7 @@ in
     enableFishIntegration = true;
 
     settings = {
-      cursor-color = settings.palette.blue1;
+      cursor-color = config.lib.stylix.colors.base0D;
       cursor-opacity = 0.5;
 
       window-padding-x = 10;

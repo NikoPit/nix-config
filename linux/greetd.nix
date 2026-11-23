@@ -1,4 +1,10 @@
-{ greeterSession, settings, lib, pkgs, ... }:
+{
+  greeterSession,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   services.greetd = {
@@ -12,7 +18,7 @@
 
       initial_session = {
         command = greeterSession;
-        user = settings.user.name;
+        user = config.personal.user.name;
       };
     };
   };

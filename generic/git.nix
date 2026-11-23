@@ -1,11 +1,11 @@
-{ settings, config, ... }:
+{ config, ... }:
 
 let
   makeCredHelper =
     { username, password }:
     "!f() { echo username=${username}; echo password=${password}; }; f";
 
-  githubUsername = settings.user.githubName;
+  githubUsername = "NikoPit";
   githubToken = "$(cat ${config.sops.secrets.github-token.path})";
 
   githubCredHelper = makeCredHelper {
@@ -20,7 +20,10 @@ in
     enable = true;
 
     settings = {
-      user = settings.user;
+      user = {
+        name = "elysia";
+        email = "3302843873@qq.com";
+      };
 
       credential."https://github.com".helper = githubCredHelper;
     };

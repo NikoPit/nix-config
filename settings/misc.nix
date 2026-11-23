@@ -1,3 +1,0 @@
-{
-  nixGC.dates = "daily";
-}

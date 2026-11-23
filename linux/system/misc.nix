@@ -1,7 +1,7 @@
-{ settings, ... }:
+{ config, ... }:
 {
   system.stateVersion = "25.05";
-  services.getty.autologinUser = settings.user.name;
+  services.getty.autologinUser = config.personal.user.name;
   security.sudo.wheelNeedsPassword = false;
   programs.command-not-found.enable = false;
   # Enable wayland for electron apps
