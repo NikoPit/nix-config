@@ -8,8 +8,8 @@
     defaults = {
       NSGlobalDomain = {
         _HIHideMenuBar = true;
-        InitialKeyRepeat = 34;
-        KeyRepeat = 3;
+        InitialKeyRepeat = 25;
+        KeyRepeat = 2;
       };
 
       dock.autohide = true;
