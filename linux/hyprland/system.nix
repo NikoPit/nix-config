@@ -7,5 +7,5 @@
     xwayland.enable = true;
   };
 
-  _module.args.greeterSession = lib.getExe' pkgs.hyprland "start-hyprland";
+  personal.greetd.sessionCommand = lib.getExe' pkgs.hyprland "start-hyprland";
 }
