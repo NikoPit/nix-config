@@ -19,7 +19,7 @@
       isDefault = true;
       path = "iuhwjerr.default";
 
-      search.default = "perplexity";
+      search.default = "ddg";
 
       settings = {
         "sidebar.verticalTabs" = true;
