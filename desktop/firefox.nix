@@ -32,6 +32,18 @@
         #tabbrowser-tabs .tab-close-button {
           display: none !important;
         }
+
+        @media (-moz-platform: macos) {
+          .titlebar-buttonbox-container {
+            display: none !important;
+          }
+        }
+
+        @media (-moz-platform: linux) {
+          .titlebar-button.titlebar-close {
+            display: none !important;
+          }
+        }
       '';
 
       extensions.packages = with firefoxAddons.packages.${pkgs.stdenv.hostPlatform.system}; [
