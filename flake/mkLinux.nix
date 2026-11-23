@@ -11,7 +11,7 @@ inputs.nixpkgs.lib.nixosSystem {
   modules = [
     ../hosts/linux/${hostname}/system.nix
 
-    ../linux/os.nix
+    ../linux/system.nix
     ../desktop/system.nix
 
     ../shared

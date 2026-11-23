@@ -1,13 +1,13 @@
 {
   imports = [
     ./stylix.nix
-    ./hyprland/os.nix
+    ./hyprland/system.nix
     ./system
-    ./sops-os.nix
+    ./sops-system.nix
     ./ssh.nix
 
     ./greetd.nix
-    ./shell-os.nix
+    ./shell-system.nix
     ./steam.nix
   ];
 }
