@@ -44,6 +44,7 @@
     ./nix.nix
     ./skhd.nix
     ./yabai.nix
+    ./sops-system.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
