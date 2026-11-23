@@ -8,5 +8,6 @@
     concord-tui
     bat
     unar
+    magic-wormhole
   ];
 }
