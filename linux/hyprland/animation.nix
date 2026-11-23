@@ -1,5 +1,15 @@
 [
   {
+    leaf = "windowsIn";
+    enabled = false;
+  }
+  {
+    leaf = "fadeIn";
+    enabled = true;
+    speed = 4;
+    bezier = "default";
+  }
+  {
     leaf = "workspaces";
     enabled = true;
     speed = 4;
