@@ -42,6 +42,7 @@
   imports = [
     ./shell.nix
     ./nix.nix
+    ./proxy.nix
     ./skhd.nix
     ./yabai.nix
     ./sops-system.nix
