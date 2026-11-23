@@ -12,6 +12,7 @@ inputs.nixpkgs.lib.nixosSystem {
     ../hosts/linux/${hostname}/system.nix
 
     ../linux/os.nix
+    ../desktop/system.nix
 
     ../shared
 

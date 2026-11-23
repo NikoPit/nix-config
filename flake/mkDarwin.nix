@@ -12,6 +12,7 @@ inputs.nixDarwin.lib.darwinSystem {
     ../hosts/darwin/${hostname}/system.nix
 
     ../darwin/system.nix
+    ../desktop/system.nix
 
     ../shared
 
