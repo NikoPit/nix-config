@@ -27,8 +27,8 @@ in
     (bind [ globalModifier ] "EQUAL" "${yabai} -m window --resize right:100:0")
     (bind [ globalModifier ] "MINUS" "${yabai} -m window --resize right:-100:0")
 
-    (bind [ globalModifier "SHIFT" ] "H" "${yabai} -m window --warp west")
-    (bind [ globalModifier "SHIFT" ] "L" "${yabai} -m window --warp east")
+    (bind [ globalModifier "SUPER" ] "H" "${yabai} -m window --warp west")
+    (bind [ globalModifier "SUPER" ] "L" "${yabai} -m window --warp east")
 
     (bind [ globalModifier ] "H" "${yabai} -m window --focus west")
     (bind [ globalModifier ] "L" "${yabai} -m window --focus east")
