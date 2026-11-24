@@ -1,11 +1,11 @@
 {
   config,
-  lib,
+  getAppInfo,
   ...
 }:
 
 let
-  ghostty = lib.getExe config.programs.ghostty.package;
+  ghostty = (getAppInfo config.programs.ghostty.package).launchCommand;
 in
 {
   keybinds = [

@@ -5,9 +5,9 @@
     type = lib.types.listOf (
       lib.types.submodule {
         options = {
-          command = lib.mkOption {
-            type = lib.types.str;
-            description = "Command to run when Hyprland starts.";
+          package = lib.mkOption {
+            type = lib.types.package;
+            description = "Package to launch when the desktop session starts.";
           };
 
           workspace = lib.mkOption {
@@ -20,6 +20,9 @@
     );
 
     default = [ ];
-    description = "Commands to launch when Hyprland starts.";
+    description = ''
+      Applications to launch when the desktop session starts. On macOS, entries
+      also run when Home Manager loads new or changed launchd agents during activation.
+    '';
   };
 }

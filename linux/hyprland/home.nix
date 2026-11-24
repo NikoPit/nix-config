@@ -1,5 +1,6 @@
 {
   config,
+  getAppInfo,
   lib,
   pkgs,
   ...
@@ -17,10 +18,13 @@ let
 
   toLuaAutostart =
     a:
+    let
+      launchCommand = (getAppInfo a.package).launchCommand;
+    in
     if a.workspace == null then
-      "hl.exec_cmd(${lib.generators.toLua { } a.command})"
+      "hl.exec_cmd(${lib.generators.toLua { } launchCommand})"
     else
-      "hl.exec_cmd(${lib.generators.toLua { } a.command}, { workspace = ${
+      "hl.exec_cmd(${lib.generators.toLua { } launchCommand}, { workspace = ${
         lib.generators.toLua { } a.workspace
       } })";
 in

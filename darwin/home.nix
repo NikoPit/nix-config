@@ -10,6 +10,7 @@
   };
 
   imports = [
+    ./autostarts.nix
     ./ns.nix
     ./ghostty.nix
     ./screenshot.nix

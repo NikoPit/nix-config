@@ -7,5 +7,6 @@
 
     ../lib/keybinds.nix
     ../lib/autostarts.nix
+    ../lib/app-info.nix
   ];
 }

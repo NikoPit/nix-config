@@ -1,11 +1,11 @@
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   home.packages = [ pkgs.qq ];
 
   autostarts = [
     {
-      command = lib.getExe pkgs.qq;
+      package = pkgs.qq;
       workspace = "9";
     }
   ];
