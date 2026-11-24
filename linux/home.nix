@@ -1,4 +1,6 @@
 {
+  globalModifier = "SUPER";
+
   imports = [
     ./stylix.nix
     ./hyprland/home.nix

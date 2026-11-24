@@ -31,19 +31,22 @@ in
 
     settings = {
       bind =
-        (import ./binds.nix { inherit lib; })
+        (import ./binds.nix {
+          inherit lib;
+          inherit (config) globalModifier;
+        })
         ++ (map toLuaBind config.keybinds)
         ++ [
           {
             _args = [
-              "SUPER + mouse:272"
+              "${config.globalModifier} + mouse:272"
               (lib.generators.mkLuaInline "hl.dsp.window.drag()")
               { mouse = true; }
             ];
           }
           {
             _args = [
-              "SUPER + mouse:273"
+              "${config.globalModifier} + mouse:273"
               (lib.generators.mkLuaInline "hl.dsp.window.resize()")
               { mouse = true; }
             ];

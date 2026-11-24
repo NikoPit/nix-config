@@ -7,7 +7,7 @@ in
   keybinds = [
     {
       combo = {
-        mods = [ "SUPER" ];
+        mods = [ config.globalModifier ];
         key = "SPACE";
       };
       action.exec = "${rofi} -show drun";

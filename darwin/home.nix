@@ -1,4 +1,6 @@
 {
+  globalModifier = "ALT";
+
   # TODO: remove this after my home manager pr gets merged
   home.file.".hushlogin".text = "";
 

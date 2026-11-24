@@ -11,7 +11,7 @@ in
   keybinds = [
     {
       combo = {
-        mods = [ "SUPER" ];
+        mods = [ config.globalModifier ];
         key = "Q";
       };
       action.exec = ghostty;
