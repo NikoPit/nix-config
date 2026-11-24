@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 
 let
-  sopsKeyFile = "${config.home.homeDirectory}/.key.txt";
+  sopsKeyFile = "${config.xdg.configHome}/sops/age/keys.txt";
 in
 {
   sops.age.keyFile = sopsKeyFile;
