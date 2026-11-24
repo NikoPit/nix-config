@@ -3,6 +3,7 @@
     ./firefox.nix
     ./ghostty.nix
     ./apps.nix
+    ./qq.nix
     ./wallpaper.nix
 
     ../lib/keybinds.nix

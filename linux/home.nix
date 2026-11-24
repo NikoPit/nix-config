@@ -9,7 +9,6 @@
     ./hyprshot.nix
     ./volset.nix
     ./fcitx.nix
-    ./qq.nix
 
     ./apps.nix
     ./ns.nix
