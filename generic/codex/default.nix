@@ -12,7 +12,9 @@
     enable = true;
     mutableSettings = true;
 
-    context = ./AGENTS.md;
+    context = builtins.replaceStrings [ "@flakeDirectory@" ] [ config.personal.flakeDirectory ] (
+      builtins.readFile ./AGENTS.md
+    );
     skills = ./skills;
 
     extraPackages = with pkgs; [

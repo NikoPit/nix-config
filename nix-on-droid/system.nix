@@ -4,6 +4,7 @@
   imports = [
     ./shell.nix
     ../shared/identity.nix
+    ../shared/flake-directory.nix
     ../shared/stylix.nix
   ];
 

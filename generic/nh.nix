@@ -1,7 +1,8 @@
 { config, ... }:
+
 {
   programs.nh = {
     enable = true;
-    flake = "${config.home.homeDirectory}/nix";
+    flake = config.personal.flakeDirectory;
   };
 }
