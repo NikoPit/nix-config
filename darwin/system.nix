@@ -14,6 +14,9 @@
 
       dock.autohide = true;
 
+      # Workaround before #1906 merges
+      CustomUserPreferences."com.apple.loginwindow".TALLogoutSavesState = false;
+
       WindowManager = {
         EnableStandardClickToShowDesktop = false;
         StandardHideDesktopIcons = true;
