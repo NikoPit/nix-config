@@ -18,6 +18,13 @@ in
     config = {
       layout = "bsp";
       focus_follows_mouse = "autofocus";
+
+      window_gap = 10;
+
+      top_padding = 20;
+      bottom_padding = 20;
+      left_padding = 20;
+      right_padding = 20;
     };
   };
 
