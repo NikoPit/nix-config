@@ -14,5 +14,6 @@
     ./ns.nix
     ./ghostty.nix
     ./screenshot.nix
+    ./apps.nix
   ];
 }
