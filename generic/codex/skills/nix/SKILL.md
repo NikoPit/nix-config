@@ -22,4 +22,6 @@ description: Instructions for editing Nix code. Use whenever editing any Nix cod
   }
   ```
 
+- Use `lib.getExe pkgs.foo` or `lib.getExe' pkgs.foo "foo"` to refer to a package executable instead of `${pkgs.foo}/bin/foo`.
+
 - After editing Nix code, format the changed files with `nixfmt`. If `nixfmt` is not installed, run `nix shell nixpkgs#nixfmt -c nixfmt <changed-files>`.
