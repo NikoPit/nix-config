@@ -5,7 +5,7 @@ let
     name = "Ghostty";
     linux.executable = "ghostty";
     darwin = {
-      app = "Ghostty";
+      appBundle = "Ghostty.app";
       yabaiApp = "^Ghostty$";
     };
   };
@@ -17,7 +17,7 @@ let
       name = "QQ";
       linux.executable = "qq";
       darwin = {
-        app = "QQ";
+        appBundle = "QQ.app";
         yabaiApp = "^QQ$";
       };
     };
@@ -34,7 +34,7 @@ let
     // {
       launchCommand =
         if pkgs.stdenv.hostPlatform.isDarwin then
-          "/usr/bin/open -a ${lib.escapeShellArg info.darwin.app}"
+          "/usr/bin/open -na ${lib.escapeShellArg "${package}/Applications/${info.darwin.appBundle}"}"
         else
           lib.getExe' package info.linux.executable;
     };
