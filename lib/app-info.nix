@@ -43,16 +43,39 @@ let
             openCommand = "/usr/bin/open -na ${appPath}";
             processName = info.darwin.processName;
             newWindowAppleScript = info.darwin.newWindowAppleScript;
-            newWindowCommand =
+            launchCommand =
               if newWindowAppleScript == null then
-                null
+                openCommand
               else
-                "/usr/bin/osascript -e ${lib.escapeShellArg newWindowAppleScript}";
+                toString (
+                  pkgs.writeShellScript "${lib.toLower info.name}-launch-window" ''
+                    yabai=${lib.getExe pkgs.yabai}
+                    jq=${lib.getExe pkgs.jq}
+
+                    # Get the focused space.
+                    focused_space="$($yabai -m query --spaces --space | $jq -r '.index')" || {
+                      ${openCommand}
+                      exit 0
+                    }
+
+                    # Add a one-shot rule for the app to open on that space.
+                    "$yabai" -m rule --add --one-shot \
+                      ${lib.escapeShellArg "app=${info.darwin.yabaiApp}"} \
+                      "space=$focused_space" || {
+                      ${openCommand}
+                      exit 0
+                    }
+
+                    # Open the actual app.
+                    if /usr/bin/pgrep -x ${lib.escapeShellArg processName} >/dev/null 2>&1; then
+                      /usr/bin/osascript -e ${lib.escapeShellArg newWindowAppleScript} || ${openCommand}
+                    else
+                      ${openCommand}
+                    fi
+                  ''
+                );
           in
-          if processName != null && newWindowCommand != null then
-            "if /usr/bin/pgrep -x ${lib.escapeShellArg processName} >/dev/null 2>&1; then ${newWindowCommand}; else ${openCommand}; fi"
-          else
-            openCommand
+          launchCommand
         else
           lib.getExe' package info.linux.executable;
     };
