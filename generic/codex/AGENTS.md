@@ -72,6 +72,10 @@ Avoid the patterns below:
 **Mannered prose.** Metaphor or flourish where a literal phrase exists: aphorisms ("wire it or delete it"), rhetorical fragments for effect, personified code ("the plan holds it"), figurative verbs ("rides along", "stands on"), stock framing phrases. "A dial worth turning" becomes "a parameter worth varying". Say what you mean. Rule 26 covers the metaphor nouns.
 **Over-compression.** Dropped articles, verbless fragments, symbol-speak, and abbreviations that make the reader decode instead of read. "Parser rejects bad date → exit 2, no write" becomes "The parser rejects a bad date, exits with code 2, and writes nothing." Write whole sentences with their articles and verbs, and spell out arrows and abbreviations.
 
+# Desktop interaction
+
+- Do not perform actions that interrupt the user's active desktop session, including opening or closing windows, switching apps or workspaces, changing focus, typing into the active session, or triggering notifications. Use headless or isolated test tools, and ask before any action that requires desktop interaction.
+
 # Misc
 
 - Ask the user before making important desisions, unless the user says otherwise.
