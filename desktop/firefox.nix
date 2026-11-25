@@ -60,6 +60,12 @@
           display: none !important;
         }
 
+        #alltabs-button,
+        #sidebar-button,
+        #tracking-protection-icon-container {
+          display: none !important;
+        }
+
         #tabbrowser-tabs .tab-close-button {
           display: none !important;
         }
