@@ -7,7 +7,7 @@ let
     inherit system;
     overlays = [
       inputs.nixOnDroid.overlays.default
-      (import ./concord-overlay.nix inputs)
+      (import ./nixpkgs-overlays.nix inputs)
     ];
   };
 in

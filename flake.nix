@@ -6,6 +6,8 @@
 
     concordNixpkgs.url = "github:NikoPit/nixpkgs/concord-tui-darwin-cacert";
 
+    qqNixpkgs.url = "github:NikoPit/nixpkgs/codex/qq-update-7.0.3";
+
     homeManager = {
       url = "github:NikoPit/home-manager/codex-extra-packages";
       inputs.nixpkgs.follows = "nixpkgs";

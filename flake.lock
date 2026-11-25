@@ -520,6 +520,22 @@
         "type": "github"
       }
     },
+    "qqNixpkgs": {
+      "locked": {
+        "lastModified": 1795574696,
+        "narHash": "sha256-/bziSMgNokZbAmTWj96RaR3ddPCCaTFPhgtJgDP00kA=",
+        "owner": "NikoPit",
+        "repo": "nixpkgs",
+        "rev": "323df9a1fc75eec4dde58eae3aa5dc92a07954e8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NikoPit",
+        "ref": "codex/qq-update-7.0.3",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "concordNixpkgs": "concordNixpkgs",
@@ -531,6 +547,7 @@
         "nixcraft": "nixcraft",
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",
+        "qqNixpkgs": "qqNixpkgs",
         "rxwpe": "rxwpe",
         "sopsNix": "sopsNix",
         "stylix": "stylix"
