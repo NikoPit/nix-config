@@ -22,6 +22,9 @@
       search.default = "ddg";
 
       settings = {
+        # Hide the bookmarks toolbar
+        "browser.toolbars.bookmarks.visibility" = "never";
+
         # Use a blank page as the homepage
         "browser.startup.homepage" = "about:blank";
 
