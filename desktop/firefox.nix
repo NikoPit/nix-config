@@ -22,12 +22,25 @@
       search.default = "ddg";
 
       settings = {
+        # Use vertical tabs
         "sidebar.verticalTabs" = true;
+
+        # Force use firefox fonts for all websites
         "browser.display.use_document_fonts" = 0;
+
+        # Disable picture-in-picture video
         "media.videocontrols.picture-in-picture.enabled" = false;
+
+        # Disable tab detaching
         "browser.tabs.allowTabDetach" = false;
+
+        # Display tabs inside the title bar
         "browser.tabs.inTitlebar" = 1;
+
+        # Allow userChrome and userContent
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+
+        # Dont display menu bar when pressing alt
         "ui.key.menuAccessKeyFocuses" = false;
       };
 
