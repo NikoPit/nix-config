@@ -36,6 +36,11 @@
           font-family: "${config.stylix.fonts.sansSerif.name}" !important;
         }
 
+        #back-button,
+        #forward-button {
+          display: none !important;
+        }
+
         #tabbrowser-tabs .tab-close-button {
           display: none !important;
         }
