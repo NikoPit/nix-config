@@ -4,6 +4,7 @@
   system = {
     stateVersion = 6;
     primaryUser = config.personal.user.name;
+    resumeApps.enable = false;
 
     defaults = {
       NSGlobalDomain = {
@@ -15,9 +16,6 @@
       dock.autohide = true;
 
       SoftwareUpdate.AutomaticallyInstallMacOSUpdates = false;
-
-      # Workaround before #1906 merges
-      CustomUserPreferences."com.apple.loginwindow".TALLogoutSavesState = false;
 
       WindowManager = {
         EnableStandardClickToShowDesktop = false;

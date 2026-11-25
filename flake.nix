@@ -9,12 +9,12 @@
     qqNixpkgs.url = "github:NikoPit/nixpkgs/codex/qq-update-7.0.3";
 
     homeManager = {
-      url = "github:NikoPit/home-manager/codex-extra-packages";
+      url = "github:NikoPit/home-manager/pr-stack";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nixDarwin = {
-      url = "github:nix-darwin/nix-darwin/pull/1903/head";
+      url = "github:NikoPit/nix-darwin/pr-stack";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

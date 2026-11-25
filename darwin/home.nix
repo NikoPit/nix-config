@@ -1,8 +1,7 @@
 {
   globalModifier = "ALT";
 
-  # TODO: remove this after my home manager pr gets merged
-  home.file.".hushlogin".text = "";
+  home.quietLogin = true;
 
   targets.darwin = {
     linkApps.enable = false;
