@@ -9,6 +9,11 @@ Follow these when your creating a new project:
 
 - Create a flake.nix that provides the following if needed: A development shell, a package, and a `nix run` target. Do not create `nix run` / packages for projects that do not need them, such as a mod.
 
+# Contributing to external projects
+
+- When contributing to an external project, read and follow its LLM-specific guidelines and contribution rules and docs.
+- When opening a pull request, use the project's pull request template and follow its instructions.
+
 # Commit messages
 
 - Before writing a commit message, inspect recent commits and follow the repository's existing commit message style.
