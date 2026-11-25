@@ -22,6 +22,9 @@
       search.default = "ddg";
 
       settings = {
+        # Use a blank page as the homepage
+        "browser.startup.homepage" = "about:blank";
+
         # Use vertical tabs
         "sidebar.verticalTabs" = true;
 
