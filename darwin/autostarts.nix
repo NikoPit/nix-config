@@ -21,10 +21,10 @@ let
 
         ${lib.optionalString (autostart.workspace != null) ''
           attempts=0
-          until ${yabai} -m query --spaces >/dev/null 2>&1; do
+          until ${yabai} -m query --spaces --space ${lib.escapeShellArg autostart.workspace} >/dev/null 2>&1; do
             attempts=$((attempts + 1))
-            if [ "$attempts" -ge 100 ]; then
-              echo '${appInfo.name}: timed out waiting for yabai' >&2
+            if [ "$attempts" -ge 300 ]; then
+              echo ${lib.escapeShellArg "${appInfo.name}: timed out waiting for workspace ${autostart.workspace}"} >&2
               exit 1
             fi
             ${pkgs.coreutils}/bin/sleep 0.1
