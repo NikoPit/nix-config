@@ -1,6 +1,6 @@
 ---
 name: nix
-description: Instructions for editing Nix code. Use whenever editing any Nix code.
+description: Instructions for working with Nix. Use this skill for any task involving Nix.
 ---
 
 - Before writing an activation script, shell hook, or other imperative setup code, check whether Home Manager, nix-darwin, or NixOS already provides a declarative option for the required behavior. Prefer the existing option and avoid custom scripts that reproduce built-in functionality. Add imperative code only when no suitable option exists, and keep it limited to the behavior the module cannot express.
