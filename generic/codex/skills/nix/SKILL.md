@@ -3,6 +3,8 @@ name: nix
 description: Instructions for editing Nix code. Use whenever editing any Nix code.
 ---
 
+- Before writing an activation script, shell hook, or other imperative setup code, check whether Home Manager, nix-darwin, or NixOS already provides a declarative option for the required behavior. Prefer the existing option and avoid custom scripts that reproduce built-in functionality. Add imperative code only when no suitable option exists, and keep it limited to the behavior the module cannot express.
+
 - When adding a Nix option that shares a prefix with an existing option, group the related options under one attribute set. For example, when adding `programs.ghostty.settings` alongside `programs.ghostty.package`, rewrite the existing assignment as part of the shared set:
 
   ```nix
