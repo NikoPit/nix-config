@@ -3,6 +3,7 @@
     ./firefox.nix
     ./ghostty.nix
     ./apps.nix
+    ./codex.nix
     ./qq.nix
     ./wallpaper.nix
 

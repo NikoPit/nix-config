@@ -4,6 +4,8 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    agentDesktopNixpkgs.url = "github:NikoPit/nixpkgs/agent-desktop";
+
     concordNixpkgs.url = "github:NikoPit/nixpkgs/concord-tui-darwin-cacert";
 
     qqNixpkgs.url = "github:NikoPit/nixpkgs/codex/qq-update-7.0.3";

@@ -1,4 +1,10 @@
 inputs: final: prev: {
+  agent-desktop =
+    (import inputs.agentDesktopNixpkgs {
+      system = final.stdenv.hostPlatform.system;
+      config = prev.config;
+    }).agent-desktop;
+
   concord-tui =
     (import inputs.concordNixpkgs {
       system = final.stdenv.hostPlatform.system;

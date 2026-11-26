@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "agentDesktopNixpkgs": {
+      "locked": {
+        "lastModified": 1795668044,
+        "narHash": "sha256-SPUNbGVYgzbETjRpoJKiy7JM1Z8YYggfiIhqdd220es=",
+        "owner": "NikoPit",
+        "repo": "nixpkgs",
+        "rev": "21bfe31868cec2470f58b4417364f4158533b599",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NikoPit",
+        "ref": "agent-desktop",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -538,6 +554,7 @@
     },
     "root": {
       "inputs": {
+        "agentDesktopNixpkgs": "agentDesktopNixpkgs",
         "concordNixpkgs": "concordNixpkgs",
         "disko": "disko",
         "firefoxAddons": "firefoxAddons",
