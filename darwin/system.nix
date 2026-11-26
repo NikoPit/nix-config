@@ -26,8 +26,15 @@
   };
 
   power.sleep = {
-    computer = 30;
-    display = 10;
+    ac = {
+      computer = 30;
+      display = 10;
+    };
+
+    battery = {
+      computer = 30;
+      display = 10;
+    };
   };
 
   security.sudo.extraConfig = ''
