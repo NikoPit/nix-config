@@ -1,19 +1,15 @@
-inputs: final: prev: {
-  agent-desktop =
-    (import inputs.agentDesktopNixpkgs {
-      system = final.stdenv.hostPlatform.system;
-      config = prev.config;
-    }).agent-desktop;
+inputs: final: prev:
 
-  concord-tui =
-    (import inputs.concordNixpkgs {
+builtins.mapAttrs
+  (
+    name: source:
+    (import source {
       system = final.stdenv.hostPlatform.system;
       config = prev.config;
-    }).concord-tui;
-
-  qq =
-    (import inputs.qqNixpkgs {
-      system = final.stdenv.hostPlatform.system;
-      config = prev.config;
-    }).qq;
-}
+    }).${name}
+  )
+  {
+    agent-desktop = inputs.agentDesktopNixpkgs;
+    concord-tui = inputs.concordNixpkgs;
+    qq = inputs.qqNixpkgs;
+  }
