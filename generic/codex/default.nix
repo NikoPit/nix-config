@@ -28,6 +28,14 @@
       approval_policy = "never";
       check_for_update_on_startup = false;
 
+      mcp_servers.playwright = {
+        command = lib.getExe pkgs.playwright-mcp;
+        args = [
+          "--headless"
+          "--isolated"
+        ];
+      };
+
       model_provider = "e-flowcode";
       model_reasoning_effort = "xhigh";
 
