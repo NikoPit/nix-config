@@ -567,6 +567,7 @@
         "qqNixpkgs": "qqNixpkgs",
         "rxwpe": "rxwpe",
         "sopsNix": "sopsNix",
+        "steamNixpkgs": "steamNixpkgs",
         "stylix": "stylix"
       }
     },
@@ -640,6 +641,22 @@
         "owner": "loystonpais",
         "ref": "nixcraft",
         "repo": "minecraft-sources",
+        "type": "github"
+      }
+    },
+    "steamNixpkgs": {
+      "locked": {
+        "lastModified": 1794083045,
+        "narHash": "sha256-Oi6atdwZWXDbr+i4X+G4/5Q7TWXzHHJtJjFdOzmY3TM=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "cc4f0620194f380eba471283ded02c40d4d3e719",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "pull/584663/head",
+        "repo": "nixpkgs",
         "type": "github"
       }
     },

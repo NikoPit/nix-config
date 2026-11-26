@@ -1,5 +1,8 @@
 { pkgs, ... }:
 
 {
-  home.packages = with pkgs; [ wechat ];
+  home.packages = with pkgs; [
+    wechat
+    steam
+  ];
 }

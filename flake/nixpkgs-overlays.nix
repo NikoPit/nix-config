@@ -12,4 +12,5 @@ builtins.mapAttrs
     agent-desktop = inputs.agentDesktopNixpkgs;
     concord-tui = inputs.concordNixpkgs;
     qq = inputs.qqNixpkgs;
+    steam = inputs.steamNixpkgs;
   }

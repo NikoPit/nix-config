@@ -10,6 +10,8 @@
 
     qqNixpkgs.url = "github:NikoPit/nixpkgs/codex/qq-update-7.0.3";
 
+    steamNixpkgs.url = "github:NixOS/nixpkgs/pull/584663/head";
+
     homeManager = {
       url = "github:NikoPit/home-manager/pr-stack";
       inputs.nixpkgs.follows = "nixpkgs";
