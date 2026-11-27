@@ -58,6 +58,7 @@
     ./proxy.nix
     ./skhd.nix
     ./yabai.nix
+    ./keybinds.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
