@@ -13,7 +13,10 @@
         KeyRepeat = 2;
       };
 
-      dock.autohide = true;
+      dock = {
+        autohide = true;
+        mru-spaces = false;
+      };
 
       SoftwareUpdate.AutomaticallyInstallMacOSUpdates = false;
 
