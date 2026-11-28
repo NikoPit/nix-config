@@ -793,11 +793,11 @@
     },
     "neteaseNixpkgs": {
       "locked": {
-        "lastModified": 1795792270,
-        "narHash": "sha256-o4SU9w7cf+m044mUr0OoR9KeBoUv8Wui7DnXXhCv0n0=",
+        "lastModified": 1795836245,
+        "narHash": "sha256-/SVA5z05odoY8ioUeJvwIHiZBe8ne0gunUlRt23/4vY=",
         "owner": "NikoPit",
         "repo": "nixpkgs",
-        "rev": "7f45a7ba26c6caaf4911f578d41488a33b08be13",
+        "rev": "7617e65661b45591b3989f4c8b43ddfcd3001e2b",
         "type": "github"
       },
       "original": {
