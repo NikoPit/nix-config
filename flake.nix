@@ -29,6 +29,8 @@
 
     nixvim.url = "github:nix-community/nixvim";
 
+    neteaseNixpkgs.url = "github:NikoPit/nixpkgs/codex/netease-cloud-music";
+
     stylix = {
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";

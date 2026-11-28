@@ -11,6 +11,7 @@ builtins.mapAttrs
   {
     agent-desktop = inputs.agentDesktopNixpkgs;
     concord-tui = inputs.concordNixpkgs;
+    netease-cloud-music = inputs.neteaseNixpkgs;
     qq = inputs.qqNixpkgs;
     steam = inputs.steamNixpkgs;
   }

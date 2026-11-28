@@ -568,7 +568,8 @@
         "rxwpe": "rxwpe",
         "sopsNix": "sopsNix",
         "steamNixpkgs": "steamNixpkgs",
-        "stylix": "stylix"
+        "stylix": "stylix",
+        "neteaseNixpkgs": "neteaseNixpkgs"
       }
     },
     "rxwpe": {
@@ -787,6 +788,22 @@
       "original": {
         "owner": "tinted-theming",
         "repo": "base16-zed",
+        "type": "github"
+      }
+    },
+    "neteaseNixpkgs": {
+      "locked": {
+        "lastModified": 1795792270,
+        "narHash": "sha256-o4SU9w7cf+m044mUr0OoR9KeBoUv8Wui7DnXXhCv0n0=",
+        "owner": "NikoPit",
+        "repo": "nixpkgs",
+        "rev": "7f45a7ba26c6caaf4911f578d41488a33b08be13",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NikoPit",
+        "ref": "codex/netease-cloud-music",
+        "repo": "nixpkgs",
         "type": "github"
       }
     }
