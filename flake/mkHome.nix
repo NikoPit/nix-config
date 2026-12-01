@@ -6,6 +6,16 @@ inputs:
 }:
 let
   lib = inputs.nixpkgs.lib;
+  subdirectories = path: lib.filterAttrs (_: type: type == "directory") (builtins.readDir path);
+  sharedHostModules = lib.concatMap (
+    platform:
+    let
+      platformPath = ../hosts + "/${platform}";
+    in
+    map (host: platformPath + "/${host}/home-shared.nix") (
+      builtins.attrNames (subdirectories platformPath)
+    )
+  ) (builtins.attrNames (subdirectories ../hosts));
 in
 {
   home = {
@@ -25,5 +35,6 @@ in
     ../shared
     ../generic
   ]
+  ++ sharedHostModules
   ++ extraImports;
 }
