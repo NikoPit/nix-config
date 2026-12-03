@@ -13,6 +13,7 @@ Follow these when your creating a new project:
 
 - When contributing to an external project, read and follow its LLM-specific guidelines and contribution rules and docs.
 - When opening a pull request, use the project's pull request template and follow its instructions.
+- When the user specifies a PR description and theres an existing PR template, add the description on top of the template instead of replacing the template with it.
 
 # Commit messages
 
