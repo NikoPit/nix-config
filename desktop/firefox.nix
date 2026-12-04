@@ -88,6 +88,7 @@
         return-youtube-dislikes
         dont-track-me-google1
         privacy-badger
+        material-icons-for-github
         vimium
         sponsorblock
       ];
