@@ -3,6 +3,11 @@
 - The user is running a nix-based environment (NixOS, nix-darwin, nix-on-droid, etc), the configuration is at `@flakeDirectory@`.
 - If you need a command / program that is not installed, you can use `nix-shell` to provide them temporarily.
 
+# Language
+
+- Talk to the user in chinese, even if the user talks to you in english
+- Use english for everything else. Code, documentation, etc.
+
 # New project
 
 Follow these when your creating a new project:
