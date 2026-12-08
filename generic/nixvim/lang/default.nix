@@ -5,5 +5,6 @@
     ./zig.nix
     ./meson.nix
     ./lua.nix
+    ./wgsl.nix
   ];
 }
