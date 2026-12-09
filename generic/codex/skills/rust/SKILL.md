@@ -1,0 +1,17 @@
+---
+name: rust
+description: Instructions for working with Rust. Use this skill for any task involving Rust.
+---
+
+# Tests
+
+- Never create a `tests.rs` file specificly for tests, put them in the files responsible for it. If a test cross module bounderies, put it in `mod.rs` or `lib.rs`.
+
+# API changes
+
+- When changing a Rust API, update the existing function and its callers. Do not keep the old function as a compatibility wrapper or add a parallel `*_with_*` function unless the user explicitly requests compatibility or an external API contract requires it.
+
+# Types and documentation
+
+- Add documentation when names and types do not convey enough information about behavior. Explain ambiguous return values, such as what each boolean value means, and any obligations on the caller.
+- Use newtypes when they make a value's meaning or invariants clearer, or prevent mixing up values with the same underlying type.
