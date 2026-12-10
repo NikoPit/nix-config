@@ -30,7 +30,6 @@ in
       layout = "bsp";
       focus_follows_mouse = "autofocus";
 
-      window_shadow = "off";
       window_opacity = "on";
       window_opacity_duration = 0.2;
       active_window_opacity = 1.0;
