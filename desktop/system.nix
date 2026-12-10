@@ -1,6 +1,6 @@
 {
   imports = [
-    ./proxy.nix
+    ./mihomo.nix
     ./sops-system.nix
   ];
 }

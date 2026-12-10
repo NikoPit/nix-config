@@ -3,7 +3,7 @@
     ./bootloader.nix
     ./user.nix
     ./disk.nix
-    ./proxy.nix
+    ./mihomo.nix
     ./networking.nix
     ./localization.nix
     ./misc.nix

@@ -55,7 +55,7 @@
   imports = [
     ./shell.nix
     ./nix.nix
-    ./proxy.nix
+    ./mihomo.nix
     ./skhd.nix
     ./yabai.nix
     ./hammerspoon
