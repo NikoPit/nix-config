@@ -11,6 +11,20 @@ in
 {
   services.yabai = {
     enable = true;
+
+    # Includes upstream fix for scripting-addition add_space on macOS 26.6 Apple Silicon (#2799).
+    package = pkgs.yabai.overrideAttrs {
+      version = "7.1.25-unstable-2026-12-03";
+      src = pkgs.fetchFromGitHub {
+        owner = "asmvik";
+        repo = "yabai";
+        rev = "b96339d1f8c2bbb45387154da830e96c987a116c";
+        hash = "sha256-1/mI43/LfrhZnpi4IFuZPjKvYQFOJ7fwADxEbFlqcjw=";
+      };
+      # Upstream still reports yabai-v7.1.25 for --version on master.
+      doInstallCheck = false;
+    };
+
     enableScriptingAddition = true;
     config = {
       layout = "bsp";
