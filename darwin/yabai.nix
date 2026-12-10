@@ -31,6 +31,10 @@ in
       focus_follows_mouse = "autofocus";
 
       window_shadow = "off";
+      window_opacity = "on";
+      window_opacity_duration = 0.2;
+      active_window_opacity = 1.0;
+      normal_window_opacity = 0.95;
 
       window_gap = 10;
 
