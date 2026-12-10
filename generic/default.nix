@@ -14,6 +14,6 @@
     ./sops-home.nix
 
     ./nixvim
-    ./codex
+    ./agent
   ];
 }
