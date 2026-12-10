@@ -832,11 +832,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796889364,
-        "narHash": "sha256-+X8fADjjeSXY0RwZY3B0gHP4O2vDsp91GPaxBc08dRY=",
+        "lastModified": 1796905419,
+        "narHash": "sha256-DTIC3He6iUlGE9fV03u+tjmWBfNLdEq542nnGwTQ7po=",
         "owner": "NikoPit",
         "repo": "yazi-mac-picker",
-        "rev": "c6051088ed2cdfba46fe9660e53d30ad07029c64",
+        "rev": "699c5303ffb36a0a367f95f331a0b4df3963c16e",
         "type": "github"
       },
       "original": {
