@@ -95,7 +95,7 @@ windowFilter:subscribe(hs.window.filter.windowDestroyed, function(window, appNam
     pendingChecks[pid]:stop()
   end
 
-  pendingChecks[pid] = hs.timer.doAfter(0.25, function()
+  pendingChecks[pid] = hs.timer.doAfter(3, function()
     checkAndQuit(pid)
   end)
 end)
