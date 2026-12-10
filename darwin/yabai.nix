@@ -30,6 +30,9 @@ in
       layout = "bsp";
       focus_follows_mouse = "autofocus";
 
+      window_animation_duration = 0.25;
+      window_animation_easing = "ease_out_cubic";
+
       window_opacity = "on";
       window_opacity_duration = 0.2;
       active_window_opacity = 1.0;
