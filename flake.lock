@@ -256,6 +256,22 @@
         "type": "gitlab"
       }
     },
+    "hammerspoonNixpkgs": {
+      "locked": {
+        "lastModified": 1794482598,
+        "narHash": "sha256-BQ2qmczvWg0Wyxh1LHnAQADIj++o3KYsHuG3ax5udZ0=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "773222ed0e8548bc45f76a2c37c49134ac651e08",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "pull/571175/head",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "homeManager": {
       "inputs": {
         "nixpkgs": [
@@ -341,11 +357,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795749219,
-        "narHash": "sha256-9CrxevJgnoNhiR773RrDpfSj4emZe+3QmB2iDgkXeaI=",
+        "lastModified": 1796885175,
+        "narHash": "sha256-/5Yso2XuYNzaSw4wtqSHbXpyhMx+Mp7rWp0SZPnZKTI=",
         "owner": "NikoPit",
         "repo": "nix-darwin",
-        "rev": "852625089b16bd37a231ae0098670ed89852c51b",
+        "rev": "381f11c3e1a71960cbcaaf2026e424b8948c1e40",
         "type": "github"
       },
       "original": {
@@ -574,6 +590,7 @@
         "concordNixpkgs": "concordNixpkgs",
         "disko": "disko",
         "firefoxAddons": "firefoxAddons",
+        "hammerspoonNixpkgs": "hammerspoonNixpkgs",
         "homeManager": "homeManager",
         "neteaseNixpkgs": "neteaseNixpkgs",
         "nixDarwin": "nixDarwin",

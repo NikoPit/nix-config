@@ -10,6 +10,8 @@
 
     qqNixpkgs.url = "github:NikoPit/nixpkgs/codex/qq-update-7.0.3";
 
+    hammerspoonNixpkgs.url = "github:NixOS/nixpkgs/pull/571175/head";
+
     steamNixpkgs.url = "github:NixOS/nixpkgs/pull/584663/head";
 
     homeManager = {
