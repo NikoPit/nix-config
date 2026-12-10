@@ -43,8 +43,8 @@ inputs.nixDarwin.lib.darwinSystem {
             ../darwin/home.nix
             ../desktop/home.nix
             ../hosts/darwin/${hostname}/home.nix
-
             inputs.rxwpe.homeManagerModules.default
+            inputs.yaziMacPicker.homeManagerModules.default
           ];
         };
       };

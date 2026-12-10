@@ -602,7 +602,8 @@
         "rxwpe": "rxwpe",
         "sopsNix": "sopsNix",
         "steamNixpkgs": "steamNixpkgs",
-        "stylix": "stylix"
+        "stylix": "stylix",
+        "yaziMacPicker": "yaziMacPicker"
       }
     },
     "rxwpe": {
@@ -821,6 +822,26 @@
       "original": {
         "owner": "tinted-theming",
         "repo": "base16-zed",
+        "type": "github"
+      }
+    },
+    "yaziMacPicker": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796889364,
+        "narHash": "sha256-+X8fADjjeSXY0RwZY3B0gHP4O2vDsp91GPaxBc08dRY=",
+        "owner": "NikoPit",
+        "repo": "yazi-mac-picker",
+        "rev": "c6051088ed2cdfba46fe9660e53d30ad07029c64",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NikoPit",
+        "repo": "yazi-mac-picker",
         "type": "github"
       }
     }

@@ -63,6 +63,11 @@
       url = "github:NikoPit/rxwpe";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    yaziMacPicker = {
+      url = "github:NikoPit/yazi-mac-picker";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

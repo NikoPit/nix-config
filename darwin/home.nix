@@ -14,6 +14,7 @@
     ./firefox.nix
     ./ghostty.nix
     ./screenshot.nix
+    ./yazi-mac-picker.nix
     ./apps.nix
   ];
 }
