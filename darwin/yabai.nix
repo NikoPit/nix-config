@@ -30,6 +30,8 @@ in
       layout = "bsp";
       focus_follows_mouse = "autofocus";
 
+      window_shadow = "off";
+
       window_gap = 10;
 
       top_padding = 20;
