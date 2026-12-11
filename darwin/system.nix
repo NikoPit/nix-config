@@ -5,6 +5,7 @@
     stateVersion = 6;
     primaryUser = config.personal.user.name;
     resumeApps.enable = false;
+    display.autoBrightness = false;
 
     defaults = {
       NSGlobalDomain = {
@@ -28,15 +29,19 @@
     };
   };
 
-  power.sleep = {
-    ac = {
-      computer = 30;
-      display = 10;
-    };
+  power = {
+    dimDisplayOnBattery = false;
 
-    battery = {
-      computer = 30;
-      display = 10;
+    sleep = {
+      ac = {
+        computer = 30;
+        display = 10;
+      };
+
+      battery = {
+        computer = 30;
+        display = 10;
+      };
     };
   };
 
