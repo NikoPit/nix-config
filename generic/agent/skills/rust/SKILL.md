@@ -20,3 +20,10 @@ description: Instructions for working with Rust. Use this skill for any task inv
 
 - Always use the latest version of a crate.
 - In `Cargo.toml`, specify crate versions only up to and including the first nonzero component, as in `foo = "3"` or `foo = "0.3"`.
+
+# Workspace layout
+
+- Place each package directory directly under the workspace root.
+- Name the primary entry package's directory `main/`.
+- Use the package name without the project prefix for other directories.
+  For example, put the `foo-bar` package in `bar/`.
