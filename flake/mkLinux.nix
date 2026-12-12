@@ -3,14 +3,15 @@ let
   mkHome = import ./mkHome.nix inputs;
 in
 hostname:
+let
+  inherit (inputs.nixpkgs) lib;
+  isLima = hostname == "lima";
+in
 inputs.nixpkgs.lib.nixosSystem {
   specialArgs = { inherit hostname; };
 
   modules = [
     ../hosts/linux/${hostname}/system.nix
-
-    ../linux/system.nix
-    ../desktop/system.nix
 
     ../shared
 
@@ -37,12 +38,14 @@ inputs.nixpkgs.lib.nixosSystem {
 
         users.${config.personal.user.name} = mkHome {
           username = config.personal.user.name;
-          homeDirectory = "/home/${config.personal.user.name}";
+          homeDirectory = config.users.users.${config.personal.user.name}.home;
 
           extraImports = [
+            ../hosts/linux/${hostname}/home.nix
+          ]
+          ++ lib.optionals (!isLima) [
             ../linux/home.nix
             ../desktop/home.nix
-            ../hosts/linux/${hostname}/home.nix
 
             inputs.rxwpe.homeManagerModules.default
           ];
@@ -60,5 +63,14 @@ inputs.nixpkgs.lib.nixosSystem {
     {
       networking.hostName = hostname;
     }
-  ];
+  ]
+  ++ (
+    if isLima then
+      [ (inputs.nixosLima + "/lima-init.nix") ]
+    else
+      [
+        ../linux/system.nix
+        ../desktop/system.nix
+      ]
+  );
 }

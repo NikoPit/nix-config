@@ -24,6 +24,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nixosLima = {
+      url = "git+https://github.com/nixos-lima/nixos-lima?ref=master";
+      flake = false;
+    };
+
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -80,6 +85,7 @@
       nixosConfigurations = {
         elysiapc = mkLinux "elysiapc";
         surface = mkLinux "elysiapc";
+        lima = mkLinux "lima";
       };
 
       nixOnDroidConfigurations = {

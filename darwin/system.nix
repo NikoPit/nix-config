@@ -53,6 +53,7 @@
   };
 
   imports = [
+    ./lima.nix
     ./shell.nix
     ./nix.nix
     ./proxy.nix

@@ -421,6 +421,23 @@
         "type": "github"
       }
     },
+    "nixosLima": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796689068,
+        "narHash": "sha256-MIFtBIveh6xg8R3EjEfSqxWeyLyCM6jqFqroWA1vxvY=",
+        "ref": "master",
+        "rev": "ed77778cca81f327be3b8de85b6fa0e37a6cfe8e",
+        "revCount": 172,
+        "type": "git",
+        "url": "https://github.com/nixos-lima/nixos-lima"
+      },
+      "original": {
+        "ref": "master",
+        "type": "git",
+        "url": "https://github.com/nixos-lima/nixos-lima"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795546490,
@@ -596,6 +613,7 @@
         "nixDarwin": "nixDarwin",
         "nixOnDroid": "nixOnDroid",
         "nixcraft": "nixcraft",
+        "nixosLima": "nixosLima",
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",
         "qqNixpkgs": "qqNixpkgs",
