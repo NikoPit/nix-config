@@ -4,6 +4,7 @@
     ./ghostty.nix
     ./apps.nix
     ./codex.nix
+    ./claude-code.nix
     ./qq.nix
     ./wallpaper.nix
 
