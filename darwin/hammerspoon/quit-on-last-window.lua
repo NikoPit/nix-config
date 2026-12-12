@@ -36,7 +36,9 @@ local function hasRemainingYabaiWindows(pid, stdout)
   end
 
   for _, win in ipairs(windows) do
-    if win.pid == pid and (win.subrole == "AXStandardWindow" or win.subrole == "AXDialog") then
+    if win.pid == pid and (
+      win["is-native-fullscreen"] or win.subrole == "AXStandardWindow" or win.subrole == "AXDialog"
+    ) then
       return true
     end
   end
@@ -63,13 +65,19 @@ local function checkAndQuit(pid)
       hasWindows = hasRemainingYabaiWindows(pid, stdout)
     end
 
-    if hasWindows == nil then
-      hasWindows = #currentApp:allWindows() > 0
+    if hasWindows then
+      return
     end
 
-    if not hasWindows then
-      currentApp:kill()
+    -- Firefox can replace its window when entering fullscreen. Recheck before quitting
+    -- in case yabai missed the replacement during the Space transition.
+    for _, win in ipairs(currentApp:allWindows()) do
+      if hasWindows == nil or win:isFullScreen() or win:isStandard() or win:subrole() == "AXDialog" then
+        return
+      end
     end
+
+    currentApp:kill()
   end, { "-m", "query", "--windows" })
 
   if task then
