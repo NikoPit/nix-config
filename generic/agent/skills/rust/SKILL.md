@@ -15,3 +15,8 @@ description: Instructions for working with Rust. Use this skill for any task inv
 
 - Add documentation when names and types do not convey enough information about behavior. Explain ambiguous return values, such as what each boolean value means, and any obligations on the caller.
 - Use newtypes when they make a value's meaning or invariants clearer, or prevent mixing up values with the same underlying type.
+
+# Crate usage
+
+- Always use the latest version of a crate.
+- In `Cargo.toml`, specify crate versions only up to and including the first nonzero component, as in `foo = "3"` or `foo = "0.3"`.
