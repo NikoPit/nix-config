@@ -18,7 +18,7 @@ description: Instructions for working with Rust. Use this skill for any task inv
 
 # Crate usage
 
-- Always use the latest version of a crate.
+- Use the latest version of a crate when adding new crates.
 - In `Cargo.toml`, specify crate versions only up to and including the first nonzero component, as in `foo = "3"` or `foo = "0.3"`.
 
 # Workspace layout
