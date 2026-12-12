@@ -10,6 +10,7 @@ builtins.mapAttrs
   )
   {
     agent-desktop = inputs.agentDesktopNixpkgs;
+    codex = inputs.codexNixpkgs;
     concord-tui = inputs.concordNixpkgs;
     hammerspoon = inputs.hammerspoonNixpkgs;
     netease-cloud-music = inputs.neteaseNixpkgs;

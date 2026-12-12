@@ -84,6 +84,22 @@
         "type": "github"
       }
     },
+    "codexNixpkgs": {
+      "locked": {
+        "lastModified": 1797034800,
+        "narHash": "sha256-wKJ0V/hVho1INXktAXL/FpDtth0A2ZL2qyIYXkLWYik=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "02f1fcbf9073e3b9473b3ba47b0b095205321376",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "master",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "concordNixpkgs": {
       "locked": {
         "lastModified": 1795221091,
@@ -587,6 +603,7 @@
     "root": {
       "inputs": {
         "agentDesktopNixpkgs": "agentDesktopNixpkgs",
+        "codexNixpkgs": "codexNixpkgs",
         "concordNixpkgs": "concordNixpkgs",
         "disko": "disko",
         "firefoxAddons": "firefoxAddons",
