@@ -6,7 +6,7 @@
 
     agentDesktopNixpkgs.url = "github:NikoPit/nixpkgs/agent-desktop";
 
-    codexNixpkgs.url = "github:NixOS/nixpkgs/master";
+    codexNixpkgs.url = "github:NixOS/nixpkgs/pull/601122/head";
 
     concordNixpkgs.url = "github:NikoPit/nixpkgs/concord-tui-darwin-cacert";
 
