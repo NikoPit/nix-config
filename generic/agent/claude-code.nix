@@ -30,14 +30,6 @@
 
       apiKeyHelper = "${lib.getExe' pkgs.coreutils "cat"} ${lib.escapeShellArg config.sops.secrets.e-flowcode-claude-apikey.path}";
     };
-
-    mcpServers.playwright = {
-      command = lib.getExe pkgs.playwright-mcp;
-      args = [
-        "--headless"
-        "--isolated"
-      ];
-    };
   };
 
   home.packages = with pkgs; [

@@ -23,13 +23,5 @@
 
       context.fileName = [ "AGENTS.md" ];
     };
-
-    mcpServers.playwright = {
-      command = lib.getExe pkgs.playwright-mcp;
-      args = [
-        "--headless"
-        "--isolated"
-      ];
-    };
   };
 }
