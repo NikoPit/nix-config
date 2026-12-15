@@ -324,6 +324,22 @@
         "type": "github"
       }
     },
+    "mistralVibeNixpkgs": {
+      "locked": {
+        "lastModified": 1797301224,
+        "narHash": "sha256-tFBXlJqndyyfsX/+Sl8WNbfjxiWItLNr0ZIw5wIH53A=",
+        "owner": "NikoPit",
+        "repo": "nixpkgs",
+        "rev": "dfd02ff0823cd133c4c5e2c61ee86f38f59197eb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NikoPit",
+        "ref": "update/mistral-vibe-3.2.3",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "neteaseNixpkgs": {
       "locked": {
         "lastModified": 1795836245,
@@ -609,6 +625,7 @@
         "firefoxAddons": "firefoxAddons",
         "hammerspoonNixpkgs": "hammerspoonNixpkgs",
         "homeManager": "homeManager",
+        "mistralVibeNixpkgs": "mistralVibeNixpkgs",
         "neteaseNixpkgs": "neteaseNixpkgs",
         "nixDarwin": "nixDarwin",
         "nixOnDroid": "nixOnDroid",

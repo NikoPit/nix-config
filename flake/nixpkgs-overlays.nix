@@ -13,6 +13,7 @@ builtins.mapAttrs
     codex = inputs.codexNixpkgs;
     concord-tui = inputs.concordNixpkgs;
     hammerspoon = inputs.hammerspoonNixpkgs;
+    mistral-vibe = inputs.mistralVibeNixpkgs;
     netease-cloud-music = inputs.neteaseNixpkgs;
     qq = inputs.qqNixpkgs;
     steam = inputs.steamNixpkgs;
