@@ -5,6 +5,7 @@
     ./apps.nix
     ./codex.nix
     ./claude-code.nix
+    ./mistral-vibe.nix
     ./qq.nix
     ./wallpaper.nix
 

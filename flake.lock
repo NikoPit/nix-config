@@ -295,11 +295,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795784586,
-        "narHash": "sha256-16oPbdoIQ8FJIsW/1Hqn2RzDTLpVyoX6P0OwIw9dFqI=",
+        "lastModified": 1797301149,
+        "narHash": "sha256-0t9QaNmsHgDVtc89Qn/Z8QDF9e1rbrwUi3z79++9kls=",
         "owner": "NikoPit",
         "repo": "home-manager",
-        "rev": "da11ad87047ae5c1dd068472971c5bef62cc98f6",
+        "rev": "088094c64aeb45ae0f94ca3e45662d2c81a8c76a",
         "type": "github"
       },
       "original": {
