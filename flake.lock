@@ -326,11 +326,11 @@
     },
     "mistralVibeNixpkgs": {
       "locked": {
-        "lastModified": 1797301224,
-        "narHash": "sha256-tFBXlJqndyyfsX/+Sl8WNbfjxiWItLNr0ZIw5wIH53A=",
+        "lastModified": 1797305778,
+        "narHash": "sha256-Ttush+bA8oQLOiSyI+ZcUihAtrUTKuh2GSNpfU0xd6o=",
         "owner": "NikoPit",
         "repo": "nixpkgs",
-        "rev": "dfd02ff0823cd133c4c5e2c61ee86f38f59197eb",
+        "rev": "d51f1455c22d21ff9d73e2acd49dca1283feb52d",
         "type": "github"
       },
       "original": {
