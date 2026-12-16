@@ -9,6 +9,17 @@ local excludedApps = {
   ["Hammerspoon"] = true,
 }
 
+-- An app is only quit after staying windowless for the grace period plus several
+-- confirmations. Entering or leaving fullscreen can leave an app without a
+-- trackable window for a moment, and a single sample would kill it mid-transition.
+local graceSeconds = 2
+local confirmationSeconds = 0.75
+local confirmationsRequired = 3
+
+-- Allows every window, in every Space and of every role, so a window that is
+-- borderless or still being replaced by the app still counts as a window.
+local windowFilter = hs.window.filter.new(true)
+
 local pendingChecks = {}
 
 local function shouldQuitApp(app)
@@ -29,65 +40,122 @@ local function shouldQuitApp(app)
   return true
 end
 
-local function hasRemainingYabaiWindows(pid, stdout)
-  local ok, windows = pcall(hs.json.decode, stdout)
-  if not ok or type(windows) ~= "table" then
-    return nil
+local function cancelPendingCheck(pid)
+  local pending = pendingChecks[pid]
+  if pending then
+    pending:stop()
+    pendingChecks[pid] = nil
   end
+end
 
-  for _, win in ipairs(windows) do
-    if win.pid == pid and (
-      win["is-native-fullscreen"] or win.subrole == "AXStandardWindow" or win.subrole == "AXDialog"
-    ) then
-      return true
+-- Any window of the app counts, whatever its role: fullscreen windows are often
+-- borderless, so checking only for standard windows misses them.
+local function filterWindowCount(pid)
+  local count = 0
+  for _, window in ipairs(windowFilter:getWindows()) do
+    local windowApp = window:application()
+    if windowApp and windowApp:pid() == pid then
+      count = count + 1
     end
   end
 
-  return false
+  return count
 end
 
-local function checkAndQuit(pid)
-  pendingChecks[pid] = nil
+-- `hs.application:allWindows()` only reports windows in the current Space, so it
+-- is a supplement to the window filter, never the deciding signal.
+local function applicationWindowCount(app)
+  local ok, windows = pcall(app.allWindows, app)
+  if not ok or type(windows) ~= "table" then
+    return 0
+  end
 
+  return #windows
+end
+
+local function yabaiWindowCount(pid, callback)
+  local answered = false
+  local function answer(count)
+    if answered then
+      return
+    end
+
+    answered = true
+    callback(count)
+  end
+
+  local task = hs.task.new(yabaiPath, function(exitCode, stdout)
+    if exitCode ~= 0 or not stdout or stdout == "" then
+      answer(nil)
+      return
+    end
+
+    local ok, windows = pcall(hs.json.decode, stdout)
+    if not ok or type(windows) ~= "table" then
+      answer(nil)
+      return
+    end
+
+    local count = 0
+    for _, window in ipairs(windows) do
+      if window.pid == pid then
+        count = count + 1
+      end
+    end
+
+    answer(count)
+  end, { "-m", "query", "--windows" })
+
+  if not task or not task:start() then
+    answer(nil)
+  end
+end
+
+local verifyWindowless
+
+local function scheduleCheck(pid, attempt)
+  cancelPendingCheck(pid)
+  pendingChecks[pid] = hs.timer.doAfter(attempt == 1 and graceSeconds or confirmationSeconds, function()
+    pendingChecks[pid] = nil
+    verifyWindowless(pid, attempt)
+  end)
+end
+
+verifyWindowless = function(pid, attempt)
   local app = hs.application.applicationForPID(pid)
   if not shouldQuitApp(app) then
     return
   end
 
-  local task = hs.task.new(yabaiPath, function(exitCode, stdout)
+  if filterWindowCount(pid) > 0 or applicationWindowCount(app) > 0 then
+    return
+  end
+
+  yabaiWindowCount(pid, function(yabaiCount)
     local currentApp = hs.application.applicationForPID(pid)
     if not shouldQuitApp(currentApp) then
       return
     end
 
-    local hasWindows = nil
-    if exitCode == 0 and stdout and stdout ~= "" then
-      hasWindows = hasRemainingYabaiWindows(pid, stdout)
-    end
-
-    if hasWindows then
+    -- Recheck after the yabai round trip: the app may have re-created its window
+    -- while the query was running.
+    if yabaiCount and yabaiCount > 0 then
       return
     end
 
-    -- Firefox can replace its window when entering fullscreen. Recheck before quitting
-    -- in case yabai missed the replacement during the Space transition.
-    for _, win in ipairs(currentApp:allWindows()) do
-      if hasWindows == nil or win:isFullScreen() or win:isStandard() or win:subrole() == "AXDialog" then
-        return
-      end
+    if filterWindowCount(pid) > 0 or applicationWindowCount(currentApp) > 0 then
+      return
+    end
+
+    if attempt < confirmationsRequired then
+      scheduleCheck(pid, attempt + 1)
+      return
     end
 
     currentApp:kill()
-  end, { "-m", "query", "--windows" })
-
-  if task then
-    task:start()
-  elseif #app:allWindows() == 0 then
-    app:kill()
-  end
+  end)
 end
 
-local windowFilter = hs.window.filter.new(true)
 windowFilter:subscribe(hs.window.filter.windowDestroyed, function(window, appName)
   local app = window and window:application()
   if not app and appName then
@@ -98,14 +166,22 @@ windowFilter:subscribe(hs.window.filter.windowDestroyed, function(window, appNam
     return
   end
 
-  local pid = app:pid()
-  if pendingChecks[pid] then
-    pendingChecks[pid]:stop()
+  scheduleCheck(app:pid(), 1)
+end)
+
+-- A window showing up while a check is pending means the app replaced its window
+-- instead of closing it for good, which is what toggling fullscreen looks like.
+windowFilter:subscribe(hs.window.filter.windowCreated, function(window, appName)
+  local app = window and window:application()
+  if not app and appName then
+    app = hs.application.get(appName)
   end
 
-  pendingChecks[pid] = hs.timer.doAfter(3, function()
-    checkAndQuit(pid)
-  end)
+  if not app then
+    return
+  end
+
+  cancelPendingCheck(app:pid())
 end)
 
 return {
