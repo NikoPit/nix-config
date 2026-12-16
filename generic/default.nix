@@ -14,6 +14,7 @@
     ./sops-home.nix
 
     ./nixvim
+    ./emacs
     ./agent
   ];
 }
