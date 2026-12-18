@@ -11,6 +11,7 @@
   imports = [
     ./autostarts.nix
     ./ns.nix
+    ./power-alias.nix
     ./firefox.nix
     ./ghostty.nix
     ./screenshot.nix
