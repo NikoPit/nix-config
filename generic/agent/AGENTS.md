@@ -30,6 +30,15 @@ Follow these when your creating a new project:
 
 - Do not perform actions that interrupt the user's active desktop session, including opening or closing windows, switching apps or workspaces, changing focus, typing into the active session, or triggering notifications. Use headless or isolated test tools, and ask before any action that requires desktop interaction.
 
+# API design
+
+- Default capability flags to disabled (opt-in). A provider that forgets to declare a capability must fail loudly rather than silently accept work it will drop.
+- Represent unknown or absent values explicitly (option type, enum, null object), never with magic sentinel strings such as "unknown" or "default".
+- Keep functions that only send a message and never await a response synchronous; reserve async for functions that actually wait.
+- Avoid removal events in append-only event streams; send a final updated state instead, so consumers need no index bookkeeping to apply an event.
+- Delete API surface that nothing uses instead of silencing it with lint allows or warning suppressions.
+- When renaming a type or concept, grep for stale references in doc comments and update them in the same change.
+
 # Misc
 
 - Ask the user before making important desisions, unless the user says otherwise.
