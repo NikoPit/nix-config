@@ -1,7 +1,7 @@
 # Environment
 
 - The user is running a nix-based environment (NixOS, nix-darwin, nix-on-droid, etc), the configuration is at `@flakeDirectory@`.
-- If you need a command / program that is not installed, you can use `nix-shell` to provide them temporarily.
+- If you need a command / program that is not installed, you can use `nix shell nixpkgs#program` to provide them temporarily.
 
 # Language
 
