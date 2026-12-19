@@ -7,6 +7,7 @@
         evil
         rust-mode
         evil-collection
+        magit
       ];
 
     extraConfig = builtins.readFile ./init.el;
