@@ -8,6 +8,8 @@
 
     agentDesktopNixpkgs.url = "github:NikoPit/nixpkgs/agent-desktop";
 
+    t3codeNixpkgs.url = "github:NikoPit/nixpkgs/update/t3code-0.1.17";
+
     codexNixpkgs.url = "github:NixOS/nixpkgs/pull/601122/head";
 
     concordNixpkgs.url = "github:NikoPit/nixpkgs/concord-tui-darwin-cacert";
