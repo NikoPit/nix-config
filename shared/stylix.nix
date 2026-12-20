@@ -12,6 +12,11 @@ in
   stylix = {
     enable = true;
 
+    # Stylix still declares release 26.11 while nixpkgs, home-manager and
+    # nix-darwin are on 27.05. The upstream bump (stylix PR #2570) does not
+    # evaluate yet, so silence the release checks until it is merged.
+    enableReleaseChecks = false;
+
     base16Scheme = {
       base00 = "09111d";
       base01 = "111d31";
