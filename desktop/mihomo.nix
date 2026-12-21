@@ -139,6 +139,6 @@ in
   services.mihomo = {
     enable = true;
     configFile = config.sops.templates.mihomoConfig.path;
-    webui = pkgs.metacubexd;
+    webui = pkgs.zashboard;
   };
 }
