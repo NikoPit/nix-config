@@ -637,7 +637,6 @@
         "sopsNix": "sopsNix",
         "steamNixpkgs": "steamNixpkgs",
         "stylix": "stylix",
-        "t3codeNixpkgs": "t3codeNixpkgs",
         "yaziMacPicker": "yaziMacPicker"
       }
     },
@@ -793,22 +792,6 @@
         "owner": "nix-systems",
         "ref": "future-26.11",
         "repo": "default",
-        "type": "github"
-      }
-    },
-    "t3codeNixpkgs": {
-      "locked": {
-        "lastModified": 1797776650,
-        "narHash": "sha256-HO4hxK/E23byiXsTeq4+8gat+DNn0EEa+UGVVYVAZck=",
-        "owner": "NikoPit",
-        "repo": "nixpkgs",
-        "rev": "ce1705e57c96dff85cd79349891c58b6efb3841f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NikoPit",
-        "ref": "update/t3code-0.1.17",
-        "repo": "nixpkgs",
         "type": "github"
       }
     },
