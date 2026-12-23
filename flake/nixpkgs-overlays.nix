@@ -15,4 +15,5 @@ builtins.mapAttrs
     netease-cloud-music = inputs.neteaseNixpkgs;
     qq = inputs.qqNixpkgs;
     steam = inputs.steamNixpkgs;
+    t3code = inputs.t3codeNixpkgs;
   }

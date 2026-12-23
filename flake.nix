@@ -14,6 +14,8 @@
 
     steamNixpkgs.url = "github:NixOS/nixpkgs/pull/584663/head";
 
+    t3codeNixpkgs.url = "github:NixOS/nixpkgs/master";
+
     homeManager = {
       url = "github:NikoPit/home-manager/pr-stack";
       inputs.nixpkgs.follows = "nixpkgs";

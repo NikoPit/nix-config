@@ -602,7 +602,8 @@
         "rxwpe": "rxwpe",
         "sopsNix": "sopsNix",
         "steamNixpkgs": "steamNixpkgs",
-        "stylix": "stylix"
+        "stylix": "stylix",
+        "t3codeNixpkgs": "t3codeNixpkgs"
       }
     },
     "rxwpe": {
@@ -757,6 +758,22 @@
         "owner": "nix-systems",
         "ref": "future-26.11",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "t3codeNixpkgs": {
+      "locked": {
+        "lastModified": 1797999335,
+        "narHash": "sha256-hVqYuvYfNhMz31bprKFIarceDVRWu6fYuzPMuT/WUOc=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "08e7916c53f14f8df25cea432eae9c499a319451",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "master",
+        "repo": "nixpkgs",
         "type": "github"
       }
     },
