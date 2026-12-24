@@ -3,7 +3,7 @@ name: download-anime
 description: Download anime from nyaa.si with Simplified Chinese subtitles, English directory names, and a resumable ./play script.
 ---
 
-1. Search `nyaa.si` with [scripts/search_nyaa.py](scripts/search_nyaa.py). Prefer complete batches from reputable, credited providers. Require Simplified Chinese subtitles. Do not allow Traditional Chinese or English subtitles.
+1. Search `nyaa.si` with [scripts/search_nyaa.py](scripts/search_nyaa.py). Prefer the most seeded releases from reputable, credited providers. Prefer complete batches when seed counts are comparable, but prefer individual episode releases if they have more seeders. Require Simplified Chinese subtitles. Do not allow Traditional Chinese or English subtitles.
 2. Download the requested episodes into `~/anime/<English title>/` using `aria2c` with resumable downloads and `--seed-time=0`. Get missing tools through `nix shell`.
 3. After all episodes finish downloading, write `episodes.json` in the anime directory. Use a JSON array of strings, each a video path relative to that directory, in episode order:
 
