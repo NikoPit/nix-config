@@ -6,6 +6,7 @@
     ./codex.nix
     ./claude-code.nix
     ./mistral-vibe.nix
+    ./t3code.nix
     ./qq.nix
     ./wallpaper.nix
 
