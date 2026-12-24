@@ -24,6 +24,8 @@ description: Instructions for working with Rust. Use this skill for any task inv
 
 # Workspace layout
 
+This applies only to a project with multiple crates, that is, an actual workspace. A project with a single crate uses the regular layout instead: `Cargo.toml` and `src/` at the repository root.
+
 - Place each package directory directly under the workspace root.
 - Name the primary entry package's directory `main/`.
 - Use the package name without the project prefix for other directories.
