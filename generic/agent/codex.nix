@@ -47,6 +47,4 @@
       };
     };
   };
-
-  home.packages = [ pkgs.codex-acp ];
 }

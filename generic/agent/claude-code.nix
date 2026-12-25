@@ -31,8 +31,4 @@
       apiKeyHelper = "${lib.getExe' pkgs.coreutils "cat"} ${lib.escapeShellArg config.sops.secrets.e-flowcode-claude-apikey.path}";
     };
   };
-
-  home.packages = with pkgs; [
-    claude-agent-acp
-  ];
 }
