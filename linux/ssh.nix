@@ -8,7 +8,7 @@
     settings = {
       AllowUsers = [ config.personal.user.name ];
       KbdInteractiveAuthentication = false;
-      PasswordAuthentication = true;
+      PasswordAuthentication = false;
       PermitRootLogin = "no";
     };
   };
