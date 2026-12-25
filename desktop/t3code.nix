@@ -1,6 +1,3 @@
 {
-  programs.t3code = {
-    enable = true;
-    server.enable = true;
-  };
+  programs.t3code.enable = true;
 }
