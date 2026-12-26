@@ -648,11 +648,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798254173,
-        "narHash": "sha256-FwvEAvLs44VW7aFfTHh032VVzkmyHuluWO8PU8+xDQo=",
+        "lastModified": 1798290277,
+        "narHash": "sha256-R62Shpcf8e8jr+pNsKrPb8BLhntgLsyl8+C/pgAf/Sw=",
         "owner": "NikoPit",
         "repo": "rxwpe",
-        "rev": "afa6d116daa0b32ef68010607b07652b37ec9d27",
+        "rev": "1280d1d539541180dc9a8ac9d5877cdd72ac1332",
         "type": "github"
       },
       "original": {
