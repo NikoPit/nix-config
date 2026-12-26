@@ -5,10 +5,12 @@
     extraPackages =
       epkgs: with epkgs; [
         evil
-        rust-mode
         evil-collection
         magit
-	rainbow-delimiters
+        rainbow-delimiters
+
+        rust-mode
+        nix-mode
       ];
 
     extraConfig = builtins.readFile ./init.el;
