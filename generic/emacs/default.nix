@@ -8,6 +8,7 @@
         rust-mode
         evil-collection
         magit
+	rainbow-delimiters
       ];
 
     extraConfig = builtins.readFile ./init.el;
