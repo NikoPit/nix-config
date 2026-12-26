@@ -25,6 +25,9 @@
         # Hide the bookmarks toolbar
         "browser.toolbars.bookmarks.visibility" = "never";
 
+        # Resume the previous session on startup
+        "browser.startup.page" = 3;
+
         # Use a blank page as the homepage
         "browser.startup.homepage" = "about:blank";
 
