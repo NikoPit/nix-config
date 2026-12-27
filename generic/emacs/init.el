@@ -6,4 +6,6 @@
 (setq mode-line-format nil)
 (add-hook 'prog-mode-hook #'rainbow-delimiters-mode)
 (apheleia-global-mode 1)
+
 (envrc-global-mode 1)
+(setq envrc-show-summary-in-minibuffer nil)
