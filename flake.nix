@@ -77,13 +77,27 @@
   };
 
   outputs =
-    { ... }@inputs:
+    { nixpkgs, ... }@inputs:
     let
       mkLinux = import ./flake/mkLinux.nix inputs;
       mkNixOnDroid = import ./flake/mkNixOnDroid.nix inputs;
       mkDarwin = import ./flake/mkDarwin.nix inputs;
+
+      systems = [
+        "aarch64-darwin"
+        "x86_64-darwin"
+        "aarch64-linux"
+        "x86_64-linux"
+      ];
+      forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
     in
     {
+      devShells = forAllSystems (pkgs: {
+        default = pkgs.mkShell {
+          packages = [ pkgs.nixfmt ];
+        };
+      });
+
       darwinConfigurations = {
         macbookAir = mkDarwin "macbookAir";
       };
