@@ -9,6 +9,7 @@
         magit
         rainbow-delimiters
         apheleia
+        envrc
         exec-path-from-shell
 
         rust-mode
