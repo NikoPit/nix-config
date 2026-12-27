@@ -19,6 +19,7 @@
 (electric-pair-mode 1)
 (apheleia-global-mode 1)
 (dimmer-mode 1)
+(scroll-bar-mode -1)
 (setq-default mode-line-format nil)
 (add-hook 'prog-mode-hook #'rainbow-delimiters-mode)
 (add-hook 'emacs-lisp-mode-hook #'aggressive-indent-mode)
