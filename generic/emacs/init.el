@@ -27,5 +27,7 @@
 (spacious-padding-mode 1)
 (scroll-bar-mode -1)
 (setq-default mode-line-format nil)
+(setq evil-vsplit-window-right
+      evil-split-window-below t)
 (add-hook 'prog-mode-hook #'rainbow-delimiters-mode)
 (add-hook 'emacs-lisp-mode-hook #'aggressive-indent-mode)
