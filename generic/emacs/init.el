@@ -1,11 +1,14 @@
 (exec-path-from-shell-initialize)
+
+(envrc-global-mode 1)
+(setq envrc-show-summary-in-minibuffer nil)
+
 (setq evil-want-keybinding nil)
 (evil-mode 1)
 (evil-collection-init)
+
+;; Misc
 (electric-pair-mode 1)
 (setq mode-line-format nil)
 (add-hook 'prog-mode-hook #'rainbow-delimiters-mode)
 (apheleia-global-mode 1)
-
-(envrc-global-mode 1)
-(setq envrc-show-summary-in-minibuffer nil)
