@@ -4,3 +4,4 @@
 (electric-pair-mode 1)
 (setq mode-line-format nil)
 (add-hook 'prog-mode-hook #'rainbow-delimiters-mode)
+(apheleia-global-mode 1)

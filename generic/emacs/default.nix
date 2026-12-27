@@ -8,6 +8,7 @@
         evil-collection
         magit
         rainbow-delimiters
+        apheleia
 
         rust-mode
         nix-mode
