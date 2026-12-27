@@ -15,6 +15,9 @@
 (add-hook 'emacs-lisp-mode-hook #'highlight-quoted-mode)
 (add-hook 'prog-mode-hook #'highlight-numbers-mode)
 
+(setq dimmer-fraction 0.35)
+(dimmer-mode 1)
+
 ;; Magit
 (setq magit-display-buffer-function #'magit-display-buffer-fullframe-status-v1)
 
@@ -22,7 +25,6 @@
 (electric-pair-mode 1)
 (apheleia-global-mode 1)
 (spacious-padding-mode 1)
-(dimmer-mode 1)
 (scroll-bar-mode -1)
 (setq-default mode-line-format nil)
 (add-hook 'prog-mode-hook #'rainbow-delimiters-mode)
