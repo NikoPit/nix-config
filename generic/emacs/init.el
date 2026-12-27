@@ -6,6 +6,7 @@
 (setq evil-want-keybinding nil)
 (evil-mode 1)
 (evil-collection-init)
+(setq evil-collection-setup-minibuffer t)
 
 (add-hook 'emacs-lisp-mode-hook #'highlight-defined-mode)
 (add-hook 'emacs-lisp-mode-hook #'highlight-quoted-mode)
