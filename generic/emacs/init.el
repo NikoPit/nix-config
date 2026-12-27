@@ -8,6 +8,9 @@
 (evil-collection-init)
 (setq evil-collection-setup-minibuffer t)
 
+(desktop-save-mode 1)
+(setq desktop-save t)
+
 (add-hook 'emacs-lisp-mode-hook #'highlight-defined-mode)
 (add-hook 'emacs-lisp-mode-hook #'highlight-quoted-mode)
 (add-hook 'prog-mode-hook #'highlight-numbers-mode)
