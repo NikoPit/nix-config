@@ -15,6 +15,9 @@
 (add-hook 'emacs-lisp-mode-hook #'highlight-quoted-mode)
 (add-hook 'prog-mode-hook #'highlight-numbers-mode)
 
+;; Magit
+(setq magit-display-buffer-function #'magit-display-buffer-fullframe-status-v1)
+
 ;; Misc
 (electric-pair-mode 1)
 (apheleia-global-mode 1)
