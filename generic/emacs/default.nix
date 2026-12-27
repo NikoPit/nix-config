@@ -12,6 +12,7 @@
         envrc
         exec-path-from-shell
         aggressive-indent
+        dimmer
 
         highlight-defined
         highlight-quoted
