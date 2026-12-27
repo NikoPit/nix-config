@@ -11,6 +11,7 @@
         apheleia
         envrc
         exec-path-from-shell
+        aggressive-indent
 
         highlight-defined
         highlight-quoted
