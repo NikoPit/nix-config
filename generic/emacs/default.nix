@@ -12,6 +12,10 @@
         envrc
         exec-path-from-shell
 
+        highlight-defined
+        highlight-quoted
+        highlight-numbers
+
         rust-mode
         nix-mode
       ];

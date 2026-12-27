@@ -7,6 +7,10 @@
 (evil-mode 1)
 (evil-collection-init)
 
+(add-hook 'emacs-lisp-mode-hook #'highlight-defined-mode)
+(add-hook 'emacs-lisp-mode-hook #'highlight-quoted-mode)
+(add-hook 'prog-mode-hook #'highlight-numbers-mode)
+
 ;; Misc
 (electric-pair-mode 1)
 (setq mode-line-format nil)
