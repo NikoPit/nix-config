@@ -3,6 +3,7 @@
 (envrc-global-mode 1)
 (setq envrc-show-summary-in-minibuffer nil)
 
+(require 'evil)
 (setq evil-want-keybinding nil)
 (evil-mode 1)
 (evil-collection-init)
