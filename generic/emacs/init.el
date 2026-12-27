@@ -1,3 +1,4 @@
+(exec-path-from-shell-initialize)
 (setq evil-want-keybinding nil)
 (evil-mode 1)
 (evil-collection-init)

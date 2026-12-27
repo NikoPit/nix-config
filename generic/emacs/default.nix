@@ -9,6 +9,7 @@
         magit
         rainbow-delimiters
         apheleia
+        exec-path-from-shell
 
         rust-mode
         nix-mode
