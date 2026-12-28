@@ -19,6 +19,10 @@
 (setq dimmer-fraction 0.35)
 (dimmer-mode 1)
 
+;; Scratch
+(setq inhibit-startup-screen t)
+(setq initial-scratch-message nil)
+
 ;; Magit
 (setq magit-display-buffer-function #'magit-display-buffer-fullframe-status-v1
       magit-bury-buffer-function #'magit-restore-window-configuration)
