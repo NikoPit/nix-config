@@ -27,6 +27,10 @@
 (setq magit-display-buffer-function #'magit-display-buffer-fullframe-status-v1
       magit-bury-buffer-function #'magit-restore-window-configuration)
 
+;; Keybinds
+(evil-set-leader '(normal visual motion) (kbd "SPC"))
+(evil-define-key 'normal 'global (kbd "<leader>g") #'magit-status)
+
 ;; Misc
 (electric-pair-mode 1)
 (apheleia-global-mode 1)
