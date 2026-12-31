@@ -114,6 +114,13 @@ let
     ];
 
     rules = [
+      # Cloudflare Tunnel connects to edge IPs over QUIC or HTTP/2.
+      "AND,((DST-PORT,7844),(IP-CIDR,198.41.192.0/24)),DIRECT"
+      "AND,((DST-PORT,7844),(IP-CIDR,198.41.200.0/24)),DIRECT"
+      "AND,((DST-PORT,7844),(IP-CIDR6,2606:4700:a0::/64)),DIRECT"
+      "AND,((DST-PORT,7844),(IP-CIDR6,2606:4700:a8::/64)),DIRECT"
+      "AND,((DST-PORT,7844),(DOMAIN-SUFFIX,cftunnel.com)),DIRECT"
+
       "DOMAIN-SUFFIX,fishonmc.net,DIRECT"
       "DOMAIN-SUFFIX,e-flowcode.cc,DIRECT"
       "DOMAIN-SUFFIX,harrys.gg,DIRECT"
