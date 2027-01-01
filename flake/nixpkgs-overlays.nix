@@ -9,7 +9,6 @@ builtins.mapAttrs
     }).${name}
   )
   {
-    agent-desktop = inputs.agentDesktopNixpkgs;
     codex = inputs.codexNixpkgs;
     concord-tui = inputs.concordNixpkgs;
     hammerspoon = inputs.hammerspoonNixpkgs;

@@ -6,8 +6,6 @@
 
     mistralVibeNixpkgs.url = "github:NikoPit/nixpkgs/update/mistral-vibe-3.2.3";
 
-    agentDesktopNixpkgs.url = "github:NikoPit/nixpkgs/agent-desktop";
-
     codexNixpkgs.url = "github:NixOS/nixpkgs/pull/601122/head";
 
     concordNixpkgs.url = "github:NikoPit/nixpkgs/concord-tui-darwin-cacert";
