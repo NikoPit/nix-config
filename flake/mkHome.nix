@@ -1,9 +1,4 @@
-inputs:
-{
-  username,
-  homeDirectory,
-  extraImports,
-}:
+inputs: extraImports:
 let
   lib = inputs.nixpkgs.lib;
   subdirectories = path: lib.filterAttrs (_: type: type == "directory") (builtins.readDir path);
@@ -18,11 +13,8 @@ let
   ) (builtins.attrNames (subdirectories ../hosts));
 in
 {
-  home = {
-    stateVersion = "25.05";
-  }
-  // lib.optionalAttrs (username != null) { inherit username; }
-  // lib.optionalAttrs (homeDirectory != null) { inherit homeDirectory; };
+  home.stateVersion = "25.05";
+  stylix.overlays.enable = false;
 
   imports = [
     inputs.sopsNix.homeManagerModules.sops
