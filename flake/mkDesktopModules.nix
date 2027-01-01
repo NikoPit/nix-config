@@ -6,8 +6,17 @@ inputs:
   extraHomeModules ? [ ],
 }:
 let
-  mkHome = import ./mkHome.nix inputs;
+  desktopConfig = import ./desktopConfig.nix inputs;
   host = ../hosts/${platform}/${hostName};
+  homeModules =
+    sharedModules
+    ++ [
+      ../modules/home/${platform}
+      ../modules/home/desktop
+      (host + "/home.nix")
+      inputs.rxwpe.homeManagerModules.default
+    ]
+    ++ extraHomeModules;
 in
 [
   (host + "/system.nix")
@@ -17,29 +26,5 @@ in
 ]
 ++ sharedModules
 ++ [
-  ({ config, ... }: {
-
-    networking.hostName = hostName;
-    nixpkgs.overlays = [ (import ./nixpkgs-overlays.nix inputs) ];
-    stylix.homeManagerIntegration.autoImport = false;
-
-    home-manager = {
-      extraSpecialArgs = { inherit (inputs) firefoxAddons; };
-      useGlobalPkgs = true;
-      useUserPackages = true;
-      backupFileExtension = "bak";
-      overwriteBackup = true;
-
-      users.${config.personal.user.name} = mkHome (
-        sharedModules
-        ++ [
-          ../modules/home/${platform}
-          ../modules/home/desktop
-          (host + "/home.nix")
-          inputs.rxwpe.homeManagerModules.default
-        ]
-        ++ extraHomeModules
-      );
-    };
-  })
+  (desktopConfig { inherit hostName homeModules; })
 ]
