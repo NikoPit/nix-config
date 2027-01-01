@@ -79,7 +79,7 @@
   outputs =
     { nixpkgs, ... }@inputs:
     let
-      mkLinux = import ./flake/mkLinux.nix inputs;
+      mkNixos = import ./flake/mkNixos.nix inputs;
       mkNixOnDroid = import ./flake/mkNixOnDroid.nix inputs;
       mkDarwin = import ./flake/mkDarwin.nix inputs;
 
@@ -103,8 +103,8 @@
       };
 
       nixosConfigurations = {
-        elysiapc = mkLinux "elysiapc";
-        surface = mkLinux "elysiapc";
+        elysiapc = mkNixos "elysiapc";
+        surface = mkNixos "elysiapc";
       };
 
       nixOnDroidConfigurations = {

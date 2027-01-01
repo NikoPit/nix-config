@@ -7,7 +7,7 @@ inputs.nixpkgs.lib.nixosSystem {
   specialArgs = { inherit hostname; };
 
   modules = [
-    ../hosts/linux/${hostname}/system.nix
+    ../hosts/nixos/${hostname}/system.nix
 
     ../modules/system/nixos
     ../modules/system/desktop
@@ -44,7 +44,7 @@ inputs.nixpkgs.lib.nixosSystem {
             ../modules/shared/nixos
             ../modules/home/nixos
             ../modules/home/desktop
-            ../hosts/linux/${hostname}/home.nix
+            ../hosts/nixos/${hostname}/home.nix
 
             inputs.rxwpe.homeManagerModules.default
           ];
