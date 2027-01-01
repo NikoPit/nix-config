@@ -34,22 +34,12 @@ inputs.nixOnDroid.lib.nixOnDroidConfiguration {
       home-manager = {
         useGlobalPkgs = true;
 
-        sharedModules = [
-          { stylix.overlays.enable = false; }
-        ];
-
         extraSpecialArgs = { inherit deviceName; };
 
-        config = mkHome {
-          # Let nix-on-droid set the username and homeDirectory
-          username = null;
-          homeDirectory = null;
-
-          extraImports = [
-            ../modules/home/nix-on-droid
-            ../hosts/nix-on-droid/${deviceName}/home.nix
-          ];
-        };
+        config = mkHome [
+          ../modules/home/nix-on-droid
+          ../hosts/nix-on-droid/${deviceName}/home.nix
+        ];
       };
     })
   ];

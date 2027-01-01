@@ -1,63 +1,18 @@
 inputs:
 let
-  mkHome = import ./mkHome.nix inputs;
+  mkDesktopModules = import ./mkDesktopModules.nix inputs;
 in
-hostname:
+hostName:
 inputs.nixDarwin.lib.darwinSystem {
-  specialArgs = { inherit hostname; };
-
-  modules = [
-    ../hosts/darwin/${hostname}/system.nix
-
-    ../modules/system/darwin
-    ../modules/system/desktop
-
-    ../modules/shared/common
-
-    inputs.homeManager.darwinModules.home-manager
-    ({ config, ... }: {
-      nixpkgs.overlays = [ (import ./nixpkgs-overlays.nix inputs) ];
-
-      home-manager = {
-        extraSpecialArgs = {
-          inherit hostname;
-
-          firefoxAddons = inputs.firefoxAddons;
-        };
-
-        useGlobalPkgs = true;
-        useUserPackages = true;
-
-        sharedModules = [
-          { stylix.overlays.enable = false; }
-        ];
-
-        backupFileExtension = "bak";
-        overwriteBackup = true;
-
-        users.${config.personal.user.name} = mkHome {
-          username = config.personal.user.name;
-          homeDirectory = "/Users/${config.personal.user.name}";
-
-          extraImports = [
-            ../modules/home/darwin
-            ../modules/home/desktop
-            ../hosts/darwin/${hostname}/home.nix
-            inputs.rxwpe.homeManagerModules.default
-            inputs.yaziMacPicker.homeManagerModules.default
-          ];
-        };
-      };
-    })
-
-    inputs.stylix.darwinModules.stylix
-    {
-      stylix.homeManagerIntegration.autoImport = false;
+  modules =
+    mkDesktopModules {
+      inherit hostName;
+      platform = "darwin";
+      extraHomeModules = [ inputs.yaziMacPicker.homeManagerModules.default ];
     }
-    inputs.sopsNix.darwinModules.sops
-
-    {
-      networking.hostName = hostname;
-    }
-  ];
+    ++ [
+      inputs.homeManager.darwinModules.home-manager
+      inputs.stylix.darwinModules.stylix
+      inputs.sopsNix.darwinModules.sops
+    ];
 }
