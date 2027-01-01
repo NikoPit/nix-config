@@ -102,7 +102,6 @@
 
       nixosConfigurations = {
         elysiapc = mkNixos "elysiapc";
-        surface = mkNixos "elysiapc";
       };
 
       nixOnDroidConfigurations = {
