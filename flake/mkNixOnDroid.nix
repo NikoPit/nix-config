@@ -23,6 +23,7 @@ inputs.nixOnDroid.lib.nixOnDroidConfiguration {
       stylix.homeManagerIntegration.autoImport = false;
     }
 
+    ../modules/shared/common
     ../modules/system/nix-on-droid
     ../hosts/nix-on-droid/${deviceName}/system.nix
 

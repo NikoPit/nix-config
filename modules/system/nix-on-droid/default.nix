@@ -3,9 +3,6 @@
 {
   imports = [
     ./shell.nix
-    ../../common/identity.nix
-    ../../common/flake-directory.nix
-    ../../common/stylix.nix
   ];
 
   nix.package = pkgs.lixPackageSets.stable.lix;

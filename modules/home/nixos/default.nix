@@ -2,7 +2,6 @@
   globalModifier = "SUPER";
 
   imports = [
-    ../../common/nixos/stylix.nix
     ./hyprland
 
     ./app-launcher.nix

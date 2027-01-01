@@ -30,7 +30,7 @@ in
     inputs.nixvim.homeModules.nixvim
     inputs.stylix.homeModules.stylix
 
-    ../modules/common
+    ../modules/shared/common
     ../modules/home/common
   ]
   ++ sharedHostModules

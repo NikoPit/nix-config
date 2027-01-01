@@ -12,7 +12,7 @@ inputs.nixDarwin.lib.darwinSystem {
     ../modules/system/darwin
     ../modules/system/desktop
 
-    ../modules/common
+    ../modules/shared/common
 
     inputs.homeManager.darwinModules.home-manager
     ({ config, ... }: {

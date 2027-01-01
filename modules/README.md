@@ -1,16 +1,16 @@
 # Module layout
 
-Choose a directory by the configuration that imports the module.
+Use `modules/<scope>/<platform>/`. Choose the scope first.
 
-- `home/` contains Home Manager modules. Put settings for every user environment in `home/common/`.
-- `system/` contains NixOS, nix-darwin, and Nix-on-Droid system modules.
-- `common/` contains modules imported by both system and Home Manager configurations. Use a platform subdirectory when the module only applies to one platform.
+- `shared/` applies to both the system and Home Manager.
+- `home/` applies to Home Manager.
+- `system/` applies to the system.
 
-Within `home/` and `system/`, `desktop/` applies to both NixOS and Darwin.
-Use `nixos/`, `darwin/`, or `nix-on-droid/` for platform-specific settings.
+Choose `common/` for all platforms, `desktop/` for NixOS and Darwin, or
+`nixos/`, `darwin/`, or `nix-on-droid/` for a single platform.
 Keep machine-specific settings under `hosts/` at the repository root.
 
-Register a module in the corresponding `default.nix`. The constructors in
-`flake/` select the entry points for each platform. Nix-on-Droid imports
-individual common system modules because its system configuration does
-not use sops-nix.
+Register each module in its directory's `default.nix`. The constructors
+in `flake/` select directories for each configuration. For example,
+`mkLinux.nix` imports `shared/nixos/` into both the system and Home Manager.
+Add a shared NixOS setting there once, without editing either consumer.

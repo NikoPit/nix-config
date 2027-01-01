@@ -1,6 +1,5 @@
 {
   imports = [
-    ../../common/nixos/stylix.nix
     ./hyprland.nix
     ./bootloader.nix
     ./user.nix
