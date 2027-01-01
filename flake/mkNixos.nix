@@ -7,12 +7,13 @@ inputs.nixpkgs.lib.nixosSystem {
   specialArgs = { inherit hostname; };
 
   modules = [
-    ../hosts/linux/${hostname}/system.nix
+    ../hosts/nixos/${hostname}/system.nix
 
-    ../linux/system.nix
-    ../desktop/system.nix
+    ../modules/system/nixos
+    ../modules/system/desktop
 
-    ../shared
+    ../modules/shared/common
+    ../modules/shared/nixos
 
     inputs.homeManager.nixosModules.home-manager
     ({ config, ... }: {
@@ -40,9 +41,10 @@ inputs.nixpkgs.lib.nixosSystem {
           homeDirectory = "/home/${config.personal.user.name}";
 
           extraImports = [
-            ../linux/home.nix
-            ../desktop/home.nix
-            ../hosts/linux/${hostname}/home.nix
+            ../modules/shared/nixos
+            ../modules/home/nixos
+            ../modules/home/desktop
+            ../hosts/nixos/${hostname}/home.nix
 
             inputs.rxwpe.homeManagerModules.default
           ];

@@ -9,10 +9,10 @@ inputs.nixDarwin.lib.darwinSystem {
   modules = [
     ../hosts/darwin/${hostname}/system.nix
 
-    ../darwin/system.nix
-    ../desktop/system.nix
+    ../modules/system/darwin
+    ../modules/system/desktop
 
-    ../shared
+    ../modules/shared/common
 
     inputs.homeManager.darwinModules.home-manager
     ({ config, ... }: {
@@ -40,8 +40,8 @@ inputs.nixDarwin.lib.darwinSystem {
           homeDirectory = "/Users/${config.personal.user.name}";
 
           extraImports = [
-            ../darwin/home.nix
-            ../desktop/home.nix
+            ../modules/home/darwin
+            ../modules/home/desktop
             ../hosts/darwin/${hostname}/home.nix
             inputs.rxwpe.homeManagerModules.default
             inputs.yaziMacPicker.homeManagerModules.default

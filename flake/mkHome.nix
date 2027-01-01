@@ -25,15 +25,13 @@ in
   // lib.optionalAttrs (homeDirectory != null) { inherit homeDirectory; };
 
   imports = [
-    ../lib/shell-hooks.nix
-
     inputs.sopsNix.homeManagerModules.sops
     inputs.nixcraft.homeModules.default
     inputs.nixvim.homeModules.nixvim
     inputs.stylix.homeModules.stylix
 
-    ../shared
-    ../generic
+    ../modules/shared/common
+    ../modules/home/common
   ]
   ++ sharedHostModules
   ++ extraImports;

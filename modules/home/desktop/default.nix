@@ -11,8 +11,8 @@
     ./qq.nix
     ./wallpaper.nix
 
-    ../lib/keybinds.nix
-    ../lib/autostarts.nix
-    ../lib/app-info.nix
+    ./keybinds.nix
+    ./autostarts.nix
+    ./app-info.nix
   ];
 }

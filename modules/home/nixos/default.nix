@@ -2,8 +2,7 @@
   globalModifier = "SUPER";
 
   imports = [
-    ./stylix.nix
-    ./hyprland/home.nix
+    ./hyprland
 
     ./app-launcher.nix
     ./hyprshot.nix

@@ -23,7 +23,8 @@ inputs.nixOnDroid.lib.nixOnDroidConfiguration {
       stylix.homeManagerIntegration.autoImport = false;
     }
 
-    ../nix-on-droid/system.nix
+    ../modules/shared/common
+    ../modules/system/nix-on-droid
     ../hosts/nix-on-droid/${deviceName}/system.nix
 
     ({ config, ... }: {
@@ -45,7 +46,7 @@ inputs.nixOnDroid.lib.nixOnDroidConfiguration {
           homeDirectory = null;
 
           extraImports = [
-            ../nix-on-droid/home.nix
+            ../modules/home/nix-on-droid
             ../hosts/nix-on-droid/${deviceName}/home.nix
           ];
         };
