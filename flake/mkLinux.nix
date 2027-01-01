@@ -9,10 +9,10 @@ inputs.nixpkgs.lib.nixosSystem {
   modules = [
     ../hosts/linux/${hostname}/system.nix
 
-    ../linux/system.nix
-    ../desktop/system.nix
+    ../modules/system/nixos
+    ../modules/system/desktop
 
-    ../shared
+    ../modules/common
 
     inputs.homeManager.nixosModules.home-manager
     ({ config, ... }: {
@@ -40,8 +40,8 @@ inputs.nixpkgs.lib.nixosSystem {
           homeDirectory = "/home/${config.personal.user.name}";
 
           extraImports = [
-            ../linux/home.nix
-            ../desktop/home.nix
+            ../modules/home/nixos
+            ../modules/home/desktop
             ../hosts/linux/${hostname}/home.nix
 
             inputs.rxwpe.homeManagerModules.default
