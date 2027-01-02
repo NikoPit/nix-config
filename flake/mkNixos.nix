@@ -1,19 +1,16 @@
 inputs:
+
 let
-  mkDesktopModules = import ./mkDesktopModules.nix inputs;
+  mkSystemModules = import ./mkSystemModules.nix inputs;
 in
-hostName:
+hostName: profiles:
+
 inputs.nixpkgs.lib.nixosSystem {
   modules =
-    mkDesktopModules {
-      inherit hostName;
+    mkSystemModules {
+      inherit hostName profiles;
       platform = "nixos";
-      sharedModules = [ ../modules/shared/nixos ];
+      extraHomeModules = inputs.nixpkgs.lib.optional (builtins.elem "gaming" profiles) inputs.nixcraft.homeModules.default;
     }
-    ++ [
-      inputs.homeManager.nixosModules.home-manager
-      inputs.stylix.nixosModules.stylix
-      inputs.disko.nixosModules.disko
-      inputs.sopsNix.nixosModules.sops
-    ];
+    ++ [ inputs.disko.nixosModules.disko ];
 }

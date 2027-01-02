@@ -97,16 +97,31 @@
       });
 
       darwinConfigurations = {
-        macbookAir = mkDarwin "macbookAir";
+        macbookAir = mkDarwin "macbookAir" [
+          "base"
+          "workstation"
+          "desktop"
+        ];
       };
 
       nixosConfigurations = {
-        elysiapc = mkNixos "elysiapc";
+        elysiapc = mkNixos "elysiapc" [
+          "base"
+          "workstation"
+          "desktop"
+          "gaming"
+        ];
       };
 
       nixOnDroidConfigurations = {
-        huaweiPad = mkNixOnDroid "huaweiPad";
-        vivoPhone = mkNixOnDroid "vivoPhone";
+        huaweiPad = mkNixOnDroid "huaweiPad" [
+          "base"
+          "workstation"
+        ];
+        vivoPhone = mkNixOnDroid "vivoPhone" [
+          "base"
+          "workstation"
+        ];
       };
     };
 }
