@@ -14,7 +14,7 @@ inputs.nixpkgs.lib.nixosSystem {
   modules = systemConfig.modules ++ [
     inputs.homeManager.nixosModules.home-manager
 
-    (import ./mkHostModule.nix inputs {
+    (import ./mkNixosDarwinModule.nix inputs {
       inherit hostName;
       inherit (systemConfig) homeModule;
     })

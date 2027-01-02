@@ -14,7 +14,7 @@ inputs.nixDarwin.lib.darwinSystem {
   modules = systemConfig.modules ++ [
     inputs.homeManager.darwinModules.home-manager
 
-    (import ./mkHostModule.nix inputs {
+    (import ./mkNixosDarwinModule.nix inputs {
       inherit hostName;
       inherit (systemConfig) homeModule;
     })
