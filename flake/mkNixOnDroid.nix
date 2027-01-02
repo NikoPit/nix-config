@@ -21,6 +21,8 @@ in
 inputs.nixOnDroid.lib.nixOnDroidConfiguration {
   inherit pkgs;
   inherit (systemConfig) modules;
-  extraSpecialArgs = systemConfig.specialArgs;
+  extraSpecialArgs = systemConfig.specialArgs // {
+    inherit deviceName;
+  };
   home-manager-path = inputs.homeManager.outPath;
 }
