@@ -9,21 +9,21 @@ inputs:
 let
   inherit (inputs.nixpkgs) lib;
   profileModules = import ../profiles lib { inherit platform profiles; };
-  mkHome = import ./mkHome.nix inputs;
   host = ../hosts/${platform}/${hostName};
 in
 {
-  specialArgs = {
-    inherit inputs platform;
-    homeModule = mkHome [
-      profileModules.home
-      (host + "/home.nix")
-    ];
-  };
+  specialArgs = { inherit inputs; };
 
   modules = [
     (host + "/system.nix")
     profileModules.system
+    (import ./mkHome.nix inputs {
+      inherit platform hostName;
+      imports = [
+        profileModules.home
+      ]
+      ++ lib.optional (builtins.pathExists (host + "/home.nix")) (host + "/home.nix");
+    })
   ]
   ++ lib.optional (platform != "nix-on-droid") {
     networking.hostName = hostName;
