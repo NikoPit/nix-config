@@ -2,8 +2,6 @@ lib:
 
 { platform, profiles }:
 
-scope:
-
 let
   enabled = name: builtins.elem name profiles;
 
@@ -20,7 +18,7 @@ let
     lib.mapAttrsToList (name: _: dir + "/${name}") (lib.filterAttrs isModule entries);
 
   load =
-    name:
+    scope: name:
     let
       root = ./. + "/${name}";
     in
@@ -39,10 +37,6 @@ assert lib.assertMsg (
   enabled "desktop" -> enabled "workstation"
 ) "'desktop' requires 'workstation'";
 assert lib.assertMsg (enabled "gaming" -> enabled "desktop") "'gaming' requires 'desktop'";
-assert lib.assertMsg (builtins.elem scope [
-  "system"
-  "home"
-]) "Invalid profile scope '${scope}'";
-{
-  imports = lib.concatMap load profiles;
-}
+lib.genAttrs [ "system" "home" ] (scope: {
+  imports = lib.concatMap (load scope) profiles;
+})

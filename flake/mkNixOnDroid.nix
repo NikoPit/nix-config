@@ -4,7 +4,7 @@ deviceName: profiles:
 
 let
   inherit (inputs.nixpkgs) lib;
-  profileModule = import ../profiles/mkProfileModule.nix lib {
+  profileModules = import ../profiles lib {
     platform = "nix-on-droid";
     inherit profiles;
   };
@@ -25,7 +25,7 @@ inputs.nixOnDroid.lib.nixOnDroidConfiguration {
   home-manager-path = inputs.homeManager.outPath;
 
   modules = [
-    (profileModule "system")
+    profileModules.system
     ../hosts/nix-on-droid/${deviceName}/system.nix
     (
       { config, ... }:
@@ -44,7 +44,7 @@ inputs.nixOnDroid.lib.nixOnDroidConfiguration {
         extraSpecialArgs = { inherit deviceName inputs; };
 
         config = mkHome [
-          (profileModule "home")
+          profileModules.home
           ../hosts/nix-on-droid/${deviceName}/home.nix
         ];
       };

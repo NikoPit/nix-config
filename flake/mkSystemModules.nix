@@ -8,13 +8,13 @@ inputs:
 
 let
   inherit (inputs.nixpkgs) lib;
-  profileModule = import ../profiles/mkProfileModule.nix lib { inherit platform profiles; };
+  profileModules = import ../profiles lib { inherit platform profiles; };
   mkHome = import ./mkHome.nix inputs;
   host = ../hosts/${platform}/${hostName};
 in
 [
   (host + "/system.nix")
-  (profileModule "system")
+  profileModules.system
   {
     networking.hostName = hostName;
     nixpkgs.overlays = [ (import ./nixpkgs-overlays.nix inputs) ];
@@ -34,7 +34,7 @@ in
         overwriteBackup = true;
 
         users.${config.personal.user.name} = mkHome [
-          (profileModule "home")
+          profileModules.home
           (host + "/home.nix")
         ];
       };
