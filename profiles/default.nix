@@ -5,7 +5,9 @@ lib:
 let
   enabled = name: builtins.elem name profiles;
 
-  # Feature directories own their imports, including any non-module helpers.
+  # Return the immediate .nix files and directories with a default.nix.
+  # Leave nested imports to each feature so we don't load helpers as modules.
+  # A missing scope directory contributes no modules.
   collect =
     dir:
     let
@@ -17,6 +19,9 @@ let
     in
     lib.mapAttrsToList (name: _: dir + "/${name}") (lib.filterAttrs isModule entries);
 
+  # Gather one profile's module paths for the requested scope (system or home).
+  # The profile must support the platform. Both common and platform-specific
+  # directories contribute shared modules and modules for this scope.
   load =
     scope: name:
     let
