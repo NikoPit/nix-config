@@ -1,11 +1,11 @@
 inputs:
 
 let
-  mkSystemArgs = import ./mkSystemArgs.nix inputs;
+  mkSystemConfig = import ./mkSystemConfig.nix inputs;
 in
 hostName: profiles:
 
-inputs.nixpkgs.lib.nixosSystem (mkSystemArgs {
+inputs.nixpkgs.lib.nixosSystem (mkSystemConfig {
   inherit hostName profiles;
   platform = "nixos";
 })

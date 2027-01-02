@@ -1,11 +1,11 @@
 inputs:
 
 let
-  mkSystemArgs = import ./mkSystemArgs.nix inputs;
+  mkSystemConfig = import ./mkSystemConfig.nix inputs;
 in
 hostName: profiles:
 
-inputs.nixDarwin.lib.darwinSystem (mkSystemArgs {
+inputs.nixDarwin.lib.darwinSystem (mkSystemConfig {
   inherit hostName profiles;
   platform = "darwin";
 })

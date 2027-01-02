@@ -1,6 +1,9 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
+  system.stateVersion = "24.05";
+  user.userName = config.personal.user.name;
+
   nix.package = pkgs.lixPackageSets.stable.lix;
 
   environment.motd = "";

@@ -24,9 +24,9 @@ in
   modules = [
     (host + "/system.nix")
     profileModules.system
-    {
-      networking.hostName = hostName;
-      nixpkgs.overlays = [ (import ./nixpkgs-overlays.nix inputs) ];
-    }
-  ];
+  ]
+  ++ lib.optional (platform != "nix-on-droid") {
+    networking.hostName = hostName;
+    nixpkgs.overlays = [ (import ./nixpkgs-overlays.nix inputs) ];
+  };
 }
