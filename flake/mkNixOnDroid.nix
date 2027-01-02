@@ -20,7 +20,15 @@ let
 in
 inputs.nixOnDroid.lib.nixOnDroidConfiguration {
   inherit pkgs;
-  inherit (systemConfig) modules;
+  modules = systemConfig.modules ++ [
+    {
+      home-manager = {
+        useGlobalPkgs = true;
+        extraSpecialArgs = { inherit inputs deviceName; };
+        config = systemConfig.homeModule;
+      };
+    }
+  ];
   extraSpecialArgs = systemConfig.specialArgs;
   home-manager-path = inputs.homeManager.outPath;
 }
