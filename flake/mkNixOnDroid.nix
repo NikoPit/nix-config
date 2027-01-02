@@ -4,10 +4,8 @@ deviceName: profiles:
 
 let
   inherit (inputs.nixpkgs) lib;
-  profileModules = import ../profiles lib {
-    platform = "nix-on-droid";
-    inherit profiles;
-  };
+  platform = "nix-on-droid";
+  profileModules = import ../profiles lib { inherit platform profiles; };
   mkHome = import ./mkHome.nix inputs;
 
   system = "aarch64-linux";
@@ -21,7 +19,13 @@ let
 in
 inputs.nixOnDroid.lib.nixOnDroidConfiguration {
   inherit pkgs;
-  extraSpecialArgs = { inherit deviceName inputs; };
+  extraSpecialArgs = {
+    inherit deviceName inputs platform;
+    homeModule = mkHome [
+      profileModules.home
+      ../hosts/nix-on-droid/${deviceName}/home.nix
+    ];
+  };
   home-manager-path = inputs.homeManager.outPath;
 
   modules = [
@@ -35,19 +39,5 @@ inputs.nixOnDroid.lib.nixOnDroidConfiguration {
         user.userName = config.personal.user.name;
       }
     )
-  ]
-  ++ lib.optionals (builtins.elem "workstation" profiles) [
-    {
-      home-manager = {
-        useGlobalPkgs = true;
-
-        extraSpecialArgs = { inherit deviceName inputs; };
-
-        config = mkHome [
-          profileModules.home
-          ../hosts/nix-on-droid/${deviceName}/home.nix
-        ];
-      };
-    }
   ];
 }
