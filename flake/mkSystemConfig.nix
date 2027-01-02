@@ -10,10 +10,10 @@ let
   inherit (inputs.nixpkgs) lib;
   profileModules = import ../profiles lib { inherit platform profiles; };
   host = ../hosts/${platform}/${hostName};
-  hostHome = host + "/home.nix";
-  homeModule = import ./mkHomeModule.nix (
-    [ profileModules.home ] ++ lib.optional (builtins.pathExists hostHome) hostHome
-  );
+  homeModule = import ./mkHomeModule.nix [
+    profileModules.home
+    (host + "/home.nix")
+  ];
 in
 {
   inherit homeModule;
