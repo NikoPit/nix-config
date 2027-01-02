@@ -9,5 +9,14 @@ let
   };
 in
 inputs.nixDarwin.lib.darwinSystem {
-  inherit (systemConfig) modules specialArgs;
+  inherit (systemConfig) specialArgs;
+
+  modules = systemConfig.modules ++ [
+    inputs.homeManager.darwinModules.home-manager
+
+    (import ./mkHostModule.nix inputs {
+      inherit hostName;
+      inherit (systemConfig) homeModule;
+    })
+  ];
 }
