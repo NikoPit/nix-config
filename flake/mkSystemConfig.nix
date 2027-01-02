@@ -17,7 +17,7 @@ in
   modules = [
     (host + "/system.nix")
     profileModules.system
-    (import ./mkHome.nix inputs {
+    (import ./mkHomeModule.nix inputs {
       inherit platform hostName;
       imports = [
         profileModules.home
