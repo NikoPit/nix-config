@@ -1,18 +1,22 @@
 inputs:
+
+hostName: profiles:
+
 let
-  mkDesktopModules = import ./mkDesktopModules.nix inputs;
+  systemConfig = import ./mkSystemConfig.nix inputs {
+    inherit hostName profiles;
+    platform = "darwin";
+  };
 in
-hostName:
 inputs.nixDarwin.lib.darwinSystem {
-  modules =
-    mkDesktopModules {
+  inherit (systemConfig) specialArgs;
+
+  modules = systemConfig.modules ++ [
+    inputs.homeManager.darwinModules.home-manager
+
+    (import ./mkNixosDarwinModule.nix inputs {
       inherit hostName;
-      platform = "darwin";
-      extraHomeModules = [ inputs.yaziMacPicker.homeManagerModules.default ];
-    }
-    ++ [
-      inputs.homeManager.darwinModules.home-manager
-      inputs.stylix.darwinModules.stylix
-      inputs.sopsNix.darwinModules.sops
-    ];
+      inherit (systemConfig) homeModule;
+    })
+  ];
 }

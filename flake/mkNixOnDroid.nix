@@ -1,6 +1,13 @@
-inputs: deviceName:
+inputs:
+
+deviceName: profiles:
+
 let
-  mkHome = import ./mkHome.nix inputs;
+  systemConfig = import ./mkSystemConfig.nix inputs {
+    platform = "nix-on-droid";
+    hostName = deviceName;
+    inherit profiles;
+  };
 
   system = "aarch64-linux";
   pkgs = import inputs.nixpkgs {
@@ -13,34 +20,15 @@ let
 in
 inputs.nixOnDroid.lib.nixOnDroidConfiguration {
   inherit pkgs;
-  extraSpecialArgs = { inherit deviceName; };
-  home-manager-path = inputs.homeManager.outPath;
-
-  modules = [
-    inputs.stylix.nixOnDroidModules.stylix
+  modules = systemConfig.modules ++ [
     {
-      stylix.overlays.enable = false;
-      stylix.homeManagerIntegration.autoImport = false;
-    }
-
-    ../modules/shared/common
-    ../modules/system/nix-on-droid
-    ../hosts/nix-on-droid/${deviceName}/system.nix
-
-    ({ config, ... }: {
-      system.stateVersion = "24.05";
-      user.userName = config.personal.user.name;
-
       home-manager = {
         useGlobalPkgs = true;
-
-        extraSpecialArgs = { inherit deviceName; };
-
-        config = mkHome [
-          ../modules/home/nix-on-droid
-          ../hosts/nix-on-droid/${deviceName}/home.nix
-        ];
+        extraSpecialArgs = { inherit inputs deviceName; };
+        config = systemConfig.homeModule;
       };
-    })
+    }
   ];
+  extraSpecialArgs = systemConfig.specialArgs;
+  home-manager-path = inputs.homeManager.outPath;
 }

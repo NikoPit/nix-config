@@ -1,0 +1,3 @@
+{
+  globalModifier = "SUPER";
+}

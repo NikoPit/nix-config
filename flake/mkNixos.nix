@@ -1,19 +1,22 @@
 inputs:
+
+hostName: profiles:
+
 let
-  mkDesktopModules = import ./mkDesktopModules.nix inputs;
+  systemConfig = import ./mkSystemConfig.nix inputs {
+    inherit hostName profiles;
+    platform = "nixos";
+  };
 in
-hostName:
 inputs.nixpkgs.lib.nixosSystem {
-  modules =
-    mkDesktopModules {
+  inherit (systemConfig) specialArgs;
+
+  modules = systemConfig.modules ++ [
+    inputs.homeManager.nixosModules.home-manager
+
+    (import ./mkNixosDarwinModule.nix inputs {
       inherit hostName;
-      platform = "nixos";
-      sharedModules = [ ../modules/shared/nixos ];
-    }
-    ++ [
-      inputs.homeManager.nixosModules.home-manager
-      inputs.stylix.nixosModules.stylix
-      inputs.disko.nixosModules.disko
-      inputs.sopsNix.nixosModules.sops
-    ];
+      inherit (systemConfig) homeModule;
+    })
+  ];
 }
