@@ -17,10 +17,8 @@ let
     let
       platformPath = ../hosts + "/${platform}";
     in
-    builtins.filter builtins.pathExists (
-      map (host: platformPath + "/${host}/home-shared.nix") (
-        builtins.attrNames (subdirectories platformPath)
-      )
+    map (host: platformPath + "/${host}/home-shared.nix") (
+      builtins.attrNames (subdirectories platformPath)
     )
   ) (builtins.attrNames (subdirectories ../hosts));
   homeConfig = {
