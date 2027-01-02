@@ -3,7 +3,7 @@ inputs:
 {
   platform,
   hostName,
-  imports,
+  extraImports,
 }:
 
 { config, lib, ... }:
@@ -23,9 +23,9 @@ let
       )
     )
   ) (builtins.attrNames (subdirectories ../hosts));
-  home = {
+  homeConfig = {
     home.stateVersion = "25.05";
-    imports = sharedHostModules ++ imports;
+    imports = sharedHostModules ++ extraImports;
   };
 in
 {
@@ -41,14 +41,14 @@ in
   // (
     if android then
       {
-        config = home;
+        config = homeConfig;
       }
     else
       {
         useUserPackages = true;
         backupFileExtension = "bak";
         overwriteBackup = true;
-        users.${config.personal.user.name} = home;
+        users.${config.personal.user.name} = homeConfig;
       }
   );
 }

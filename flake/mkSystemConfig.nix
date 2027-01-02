@@ -19,7 +19,7 @@ in
     profileModules.system
     (import ./mkHomeModule.nix inputs {
       inherit platform hostName;
-      imports = [
+      extraImports = [
         profileModules.home
       ]
       ++ lib.optional (builtins.pathExists (host + "/home.nix")) (host + "/home.nix");
