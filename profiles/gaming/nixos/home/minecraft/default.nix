@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ inputs, lib, ... }:
 
 {
   nixcraft = {
@@ -19,6 +19,7 @@
   };
 
   imports = [
+    inputs.nixcraft.homeModules.default
     ./instances
   ];
 }

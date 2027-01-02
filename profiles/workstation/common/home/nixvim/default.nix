@@ -1,3 +1,5 @@
+{ inputs, ... }:
+
 {
   programs.nixvim = {
     enable = true;
@@ -18,5 +20,8 @@
     ];
   };
 
-  imports = [ ./stylix.nix ];
+  imports = [
+    inputs.nixvim.homeModules.nixvim
+    ./stylix.nix
+  ];
 }

@@ -17,13 +17,5 @@ let
 in
 {
   home.stateVersion = "25.05";
-  stylix.overlays.enable = false;
-
-  imports = [
-    inputs.sopsNix.homeManagerModules.sops
-    inputs.nixvim.homeModules.nixvim
-    inputs.stylix.homeModules.stylix
-  ]
-  ++ sharedHostModules
-  ++ extraImports;
+  imports = sharedHostModules ++ extraImports;
 }

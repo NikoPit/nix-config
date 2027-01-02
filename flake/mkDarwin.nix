@@ -6,9 +6,9 @@ in
 hostName: profiles:
 
 inputs.nixDarwin.lib.darwinSystem {
+  specialArgs = { inherit inputs; };
   modules = mkSystemModules {
     inherit hostName profiles;
     platform = "darwin";
-    extraHomeModules = [ inputs.yaziMacPicker.homeManagerModules.default ];
   };
 }

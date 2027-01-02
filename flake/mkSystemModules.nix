@@ -4,7 +4,6 @@ inputs:
   platform,
   hostName,
   profiles,
-  extraHomeModules ? [ ],
 }:
 
 let
@@ -16,7 +15,6 @@ in
 [
   (host + "/system.nix")
   (profileModule "system")
-  inputs.sopsNix."${platform}Modules".sops
   {
     networking.hostName = hostName;
     nixpkgs.overlays = [ (import ./nixpkgs-overlays.nix inputs) ];
@@ -24,30 +22,21 @@ in
 ]
 ++ lib.optionals (builtins.elem "workstation" profiles) [
   inputs.homeManager."${platform}Modules".home-manager
-  inputs.stylix."${platform}Modules".stylix
   (
     { config, ... }:
 
     {
-      stylix.homeManagerIntegration.autoImport = false;
-
       home-manager = {
-        extraSpecialArgs = { inherit (inputs) firefoxAddons; };
+        extraSpecialArgs = { inherit inputs; };
         useGlobalPkgs = true;
         useUserPackages = true;
         backupFileExtension = "bak";
         overwriteBackup = true;
 
-        users.${config.personal.user.name} = mkHome (
-          [
-            (profileModule "home")
-            (host + "/home.nix")
-          ]
-          ++ lib.optionals (builtins.elem "desktop" profiles) [
-            inputs.rxwpe.homeManagerModules.default
-          ]
-          ++ extraHomeModules
-        );
+        users.${config.personal.user.name} = mkHome [
+          (profileModule "home")
+          (host + "/home.nix")
+        ];
       };
     }
   )

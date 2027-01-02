@@ -21,7 +21,7 @@ let
 in
 inputs.nixOnDroid.lib.nixOnDroidConfiguration {
   inherit pkgs;
-  extraSpecialArgs = { inherit deviceName; };
+  extraSpecialArgs = { inherit deviceName inputs; };
   home-manager-path = inputs.homeManager.outPath;
 
   modules = [
@@ -37,17 +37,11 @@ inputs.nixOnDroid.lib.nixOnDroidConfiguration {
     )
   ]
   ++ lib.optionals (builtins.elem "workstation" profiles) [
-    inputs.stylix.nixOnDroidModules.stylix
-    {
-      stylix.overlays.enable = false;
-      stylix.homeManagerIntegration.autoImport = false;
-    }
-
     {
       home-manager = {
         useGlobalPkgs = true;
 
-        extraSpecialArgs = { inherit deviceName; };
+        extraSpecialArgs = { inherit deviceName inputs; };
 
         config = mkHome [
           (profileModule "home")

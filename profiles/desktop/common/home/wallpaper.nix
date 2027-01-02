@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 let
   releaseUrl = "https://github.com/NikoPit/misc-resources/releases/download/wallpaper-2687871416-v1";
@@ -14,6 +14,8 @@ let
   };
 in
 {
+  imports = [ inputs.rxwpe.homeManagerModules.default ];
+
   services.rxwpe = {
     enable = true;
     settings = {

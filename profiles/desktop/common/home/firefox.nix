@@ -1,6 +1,6 @@
 {
   config,
-  firefoxAddons,
+  inputs,
   pkgs,
   ...
 }:
@@ -86,7 +86,7 @@
         }
       '';
 
-      extensions.packages = with firefoxAddons.packages.${pkgs.stdenv.hostPlatform.system}; [
+      extensions.packages = with inputs.firefoxAddons.packages.${pkgs.stdenv.hostPlatform.system}; [
         ublock-origin
         return-youtube-dislikes
         dont-track-me-google1
