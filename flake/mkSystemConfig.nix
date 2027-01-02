@@ -14,11 +14,14 @@ let
 in
 {
   specialArgs = {
-    inherit inputs platform;
-    homeModule = mkHome [
-      profileModules.home
-      (host + "/home.nix")
-    ];
+    inherit inputs;
+    homeManagerModule = import ./home-manager.nix {
+      inherit inputs platform hostName;
+      homeModule = mkHome [
+        profileModules.home
+        (host + "/home.nix")
+      ];
+    };
   };
 
   modules = [
